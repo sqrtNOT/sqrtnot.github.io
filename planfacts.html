@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Planfacts - sqrtNOT</title>
+<meta name="description" content="Planfacts: document extraction for 100+ page insurance PDFs, built by sqrtNOT at Plansight.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="name" href="./">sqrtNOT</a>
+  <nav>
+    <a href="planfacts.html" aria-current="page">Planfacts</a>
+    <a href="graded-reader.html">Graded readers</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Planfacts</h1>
+  <p class="meta">Plansight - Dec 2023 - Mar 2026 - sole engineer</p>
+
+  <p>Planfacts is proprietary, so there's no code or real data here - just what it did and how.</p>
+
+  <div class="stats">
+    <div class="stat"><b>2 hr to 2 min</b><span>human review per document</span></div>
+    <div class="stat"><b>$50k to &lt;$5k</b><span>data-entry cost per month</span></div>
+    <div class="stat"><b>95%+</b><span>accuracy on all 16 document types</span></div>
+    <div class="stat"><b>$4-12/hr</b><span>production cost, autoscaling</span></div>
+  </div>
+
+  <h2>The problem</h2>
+  <p>Insurance carriers send plan documents as 100+ page PDFs: dense tables, amendments, state riders, and a different layout for every carrier. They contain PHI. Someone had to read each one and type copays, deductibles and coverage details in by hand, about 2 hours per document.</p>
+  <p>Before I joined, Plansight had hired an AI solutions company to automate this. Their plan was a custom model for every carrier and product combination. When I worked out the full cost, it came to about $400 million a year to run. Planfacts took a year with two people - me and an insurance domain expert - and runs at $4-12/hour.</p>
+
+  <h2>How it works</h2>
+  <div class="flow" aria-label="Planfacts pipeline">
+    <div class="box">PDF in<small>100+ pages, any carrier</small></div>
+    <div class="arrow">&darr;</div>
+    <div class="box">Document classifiers<small>type, carrier and products - routes to a workflow built for that kind of document</small></div>
+    <div class="arrow">&darr;</div>
+    <div class="split">
+      <div class="box">Regex rules<small>domain knowledge</small></div>
+      <div class="box">Custom models<small>NER, spans, tables</small></div>
+      <div class="box">LLMs<small>function calling</small></div>
+    </div>
+    <div class="arrow">&darr;</div>
+    <div class="box">Validated JSON<small>one schema, normalized names, every value highlighted in the source PDF</small></div>
+    <div class="arrow">&darr;</div>
+    <div class="box">Human review<small>confirm or override each pre-filled field</small></div>
+    <div class="loop">Reviewer edits show where it struggles. The domain expert turns the hardest cases into a golden set, and the eval harness scores every change against it.</div>
+  </div>
+
+  <ul>
+    <li><strong>Classify first.</strong> Custom classifiers handle hundreds of documents per second and send each one to a workflow optimized for that document type.</li>
+    <li><strong>Right tool per field.</strong> Each field uses whatever extracts it best - multi-step regex rules, custom models I trained, or an LLM. Output is validated with Pydantic.</li>
+    <li><strong>Show the source.</strong> Every value is highlighted in the original PDF so a reviewer can check it in context. If a value isn't in the document, it returns null instead of guessing.</li>
+    <li><strong>Review, not data entry.</strong> Staff got every field pre-filled and just confirmed or fixed it. Human labels always won.</li>
+  </ul>
+
+  <h2>Getting better every week</h2>
+  <p>Reviewer edits weren't reliable enough to train on directly, since the reviewers weren't domain experts. So we tracked where they made edits to find what the system struggled with - multi-class plans, indemnity, voluntary life - and the domain expert hand-checked the hardest documents into a golden set.</p>
+  <p>An eval harness ran the whole API against that golden set and scored every change - new prompt examples, schema changes, LLM swaps across Llama, Qwen, Gemma, DeepSeek, GPT and others - on accuracy, hallucinations, latency and token cost. When a new model came out we pasted in its URL, pressed a button, and about 2 hours later knew whether it should replace anything. Non-technical staff used it to run their own prompt experiments too.</p>
+
+  <h2>Prompt injection</h2>
+  <p>Every document run was self-contained: no tools, no side effects, and it could only return schema-validated fields to whoever submitted the document, then a human reviewed them. The worst an injected instruction could do was change the submitter's own results. I tested this with adversarial documents.</p>
+
+  <h2>Stack</h2>
+  <p class="stack">Python, FastAPI, PyTorch, spaCy, scikit-learn, Pydantic, open-weight LLMs on Fireworks AI, PostgreSQL, Docker, AWS, Bitbucket CI/CD</p>
+</main>
+</div>
+</body>
+</html>

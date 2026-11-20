@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japanese graded readers - sqrtNOT</title>
+<meta name="description" content="A generator for Japanese graded readers using logit-level control of open-weight models.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="name" href="./">sqrtNOT</a>
+  <nav>
+    <a href="planfacts.html">Planfacts</a>
+    <a href="graded-reader.html" aria-current="page">Graded readers</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Japanese graded-reader generator</h1>
+  <p class="meta">Personal project - in progress</p>
+
+  <p>Graded readers are books written with a fixed set of vocab and grammar, so a learner can read them without a dictionary. This generates them.</p>
+
+  <h2>Why not just prompt a frontier model</h2>
+  <p>You can tell a model to only use beginner words and it mostly will. Mostly isn't good enough for a learner - it has to be guaranteed. That takes more control over the logits than frontier APIs allow, so this runs on open-weight models.</p>
+
+  <h2>How it works</h2>
+  <ul>
+    <li><strong>Grammar masks</strong> so only allowed words and grammar can be output at all.</li>
+    <li><strong>Beam search</strong> over candidate sentences, dropping any beam that needs a word it can't have.</li>
+    <li><strong>Rewind and retry</strong> when a token is too unlikely to sound natural, instead of forcing an awkward sentence.</li>
+    <li><strong>A log of failed generations.</strong> Words the model kept reaching for are the best candidates for the next level up.</li>
+  </ul>
+
+  <h2>Status</h2>
+  <p>Not finished, but it's already generating readers locally. The code isn't public.</p>
+
+  <!--
+  SAMPLES: add a short excerpt or two here once picked, e.g.
+
+  <h2>Samples</h2>
+  <blockquote class="sample" lang="ja">...</blockquote>
+  <p class="meta">Level X - N words, M grammar points</p>
+  -->
+</main>
+</div>
+</body>
+</html>
