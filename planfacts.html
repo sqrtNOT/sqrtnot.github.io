@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Planfacts - sqrtNOT</title>
-<meta name="description" content="Planfacts: document extraction for 100+ page insurance PDFs, built by sqrtNOT at Plansight.">
+<meta name="description" content="Planfacts: document extraction for 100+ page insurance PDFs, built as the sole engineer at Plansight.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sqrtNOT">
 <meta property="og:title" content="Planfacts - sqrtNOT">
-<meta property="og:description" content="Planfacts: document extraction for 100+ page insurance PDFs, built by sqrtNOT at Plansight.">
+<meta property="og:description" content="Planfacts: document extraction for 100+ page insurance PDFs, built as the sole engineer at Plansight.">
 <meta property="og:url" content="https://sqrtnot.github.io/planfacts.html">
 <meta property="og:image" content="https://sqrtnot.github.io/og-image.png">
 <meta property="og:image:width" content="600">
@@ -40,8 +40,8 @@
 
   <div class="stats">
     <div class="stat"><b>2 hr to 2 min</b><span>human review per document</span></div>
-    <div class="stat"><b>$50k to &lt;$5k</b><span>data-entry cost per month</span></div>
-    <div class="stat"><b>95%+</b><span>accuracy on all 16 document types</span></div>
+    <div class="stat"><b>80% lower</b><span>monthly cost of data entry</span></div>
+    <div class="stat"><b>95%+</b><span>accuracy on all 16 lines of insurance</span></div>
     <div class="stat"><b>$4-12/hr</b><span>production cost, autoscaling</span></div>
   </div>
 
@@ -76,7 +76,7 @@
 
   <h2>Getting better every week</h2>
   <p>Reviewer edits weren't reliable enough to train on directly, since the reviewers weren't domain experts. So we tracked where they made edits to find what the system struggled with - multi-class plans, indemnity, voluntary life - and the domain expert hand-checked the hardest documents into a golden set.</p>
-  <p>An eval harness ran the whole API against that golden set and scored every change - new prompt examples, schema changes, LLM swaps across Llama, Qwen, Gemma, DeepSeek, GPT and others - on accuracy, hallucinations, latency and token cost. When a new model came out we pasted in its URL, pressed a button, and about 2 hours later knew whether it should replace anything. Non-technical staff used it to run their own prompt experiments too.</p>
+  <p>An eval harness ran the whole API against that golden set and scored every change - new prompt examples, schema changes, LLM swaps across Llama, Qwen, Gemma, DeepSeek, GPT and others - on accuracy, latency and token cost. When a new model came out we pasted in its URL, pressed a button, and about 2 hours later knew whether it should replace anything. Non-technical staff used it to run their own prompt experiments too.</p>
 
   <h2>Prompt injection</h2>
   <p>Every document run was self-contained: no tools, no side effects, and it could only return schema-validated fields to whoever submitted the document, then a human reviewed them. The worst an injected instruction could do was change the submitter's own results. I tested this with adversarial documents.</p>
@@ -84,6 +84,7 @@
   <h2>Stack</h2>
   <p class="stack">Python, FastAPI, PyTorch, spaCy, scikit-learn, Pydantic, open-weight LLMs on Fireworks AI, PostgreSQL, Docker, AWS, Bitbucket CI/CD</p>
 </main>
+<footer>sqrtNOT - <a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a></footer>
 </div>
 </body>
 </html>
