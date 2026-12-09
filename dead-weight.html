@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dead Weight - sqrtNOT</title>
+<meta name="description" content="Dead Weight: a browser zombie bullet heaven where corpses pile up into terrain, playtested by scripted bots and PPO agents.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="name" href="./">sqrtNOT</a>
+  <nav>
+    <a href="planfacts.html">Planfacts</a>
+    <a href="graded-reader.html">Graded readers</a>
+    <a href="dead-weight.html" aria-current="page">Dead Weight</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Dead Weight</h1>
+  <p class="meta">Personal project - browser game</p>
+
+  <p>A zombie bullet heaven where every zombie you kill stays on the field. The bodies pile up into terrain that slows movement, blocks enemy shots, and gets carved into lanes, craters and perches by your abilities.</p>
+
+  <p><strong><a href="https://sqrtnot.github.io/Dead-Weight/">Play it in your browser</a></strong> - <a href="https://github.com/sqrtNOT/Dead-Weight">source on GitHub</a></p>
+  <p class="meta">WASD to move, mouse to aim, Space and Shift (or left and right click) for abilities. Works with touch too.</p>
+
+  <h2>The piles</h2>
+  <p>Each of the four pilots treats the piles differently:</p>
+  <ul>
+    <li><strong>Kaiden</strong> gets bogged down in them, so he clears ground with a shockwave that throws bodies out of a cone.</li>
+    <li><strong>Stella</strong> carves lanes with a beam that shoves bodies aside.</li>
+    <li><strong>Kagero</strong> wants high ground. His leap heaps a ring of perches, and he does bonus damage to anything below him.</li>
+    <li><strong>Hoshino</strong>'s drones fly over everything.</li>
+  </ul>
+  <p>The bosses are built around the piles too. The Juggernaut plows through them and gets stunned by walls. The Grave Conductor drains a pile into a growing golem. The Wake, the final boss, rings a bell that stands every pile on the map back up as zombies, so the more dead on the field, the worse each toll is.</p>
+
+  <h2>Playtesting with bots</h2>
+  <p>Balancing four pilots against bosses and crafted waves by hand is slow, so the game gets played by machines too.</p>
+  <ul>
+    <li><strong>Headless sim.</strong> The game is one HTML file. A Node harness loads that file's script with a stubbed DOM and canvas and a seeded random number generator, so every bot always plays the current rules, with nothing to keep in sync.</li>
+    <li><strong>Scripted bot.</strong> A kiting bot runs full games per pilot in fast-forward, times boss kills at a chosen level, and logs where every point of player damage comes from.</li>
+    <li><strong>PPO agents.</strong> One agent per pilot learns from an egocentric grid around the player (zombies, pile height, enemy shots now and a quarter second ahead), its own stats, the bosses and the upgrade cards on offer. It trains at about 2,800 decisions a second across 56 parallel games on one GPU.</li>
+    <li><strong>Skill tiers.</strong> Checkpoints are sorted into novice, casual, skilled and expert by how long they survive, not by training time. A report shows where each tier's runs end and how each boss fight goes - how the game feels to weak and strong players.</li>
+  </ul>
+
+  <h2>Stack</h2>
+  <p class="stack">JavaScript and Canvas 2D in a single HTML file, Node, Python, PyTorch (ROCm), Stable-Baselines3, TensorBoard</p>
+</main>
+</div>
+</body>
+</html>
