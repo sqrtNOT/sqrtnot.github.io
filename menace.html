@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MENACE - sqrtNOT</title>
+<meta name="description" content="MENACE: an interactive 3D replica of Donald Michie's 1961 matchbox machine that learns tic-tac-toe by reinforcement learning.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="name" href="./">sqrtNOT</a>
+  <nav>
+    <a href="planfacts.html">Planfacts</a>
+    <a href="graded-reader.html">Graded readers</a>
+    <a href="dead-weight.html">Dead Weight</a>
+    <a href="menace.html" aria-current="page">MENACE</a>
+  </nav>
+</header>
+
+<main>
+  <h1>MENACE</h1>
+  <p class="meta">Personal project - browser 3D simulation</p>
+
+  <p>In 1961 Donald Michie built a machine out of matchboxes and coloured beads that learned to play tic-tac-toe. This is an interactive 3D replica of it. You can play against it, train it against computer opponents, and open any of its boxes to see what it has learned.</p>
+
+  <p><strong><a href="https://sqrtnot.github.io/MENACE/">Play it in your browser</a></strong> - <a href="https://github.com/sqrtNOT/MENACE">source on GitHub</a></p>
+
+  <h2>How it learns</h2>
+  <ul>
+    <li><strong>304 matchboxes.</strong> One box for every position MENACE can face. Rotations and reflections of the same board share a box, which brings thousands of positions down to 304.</li>
+    <li><strong>Beads are moves.</strong> Each box holds beads for the moves it can make. MENACE plays by shaking the box and drawing a bead at random, so moves with more beads get played more often.</li>
+    <li><strong>Reinforcement.</strong> After each game, every box it used gets 3 beads back for a win, 1 for a draw, and loses the drawn bead for a loss. Over a few thousand games the bad moves drain away and MENACE stops losing.</li>
+    <li><strong>Faithful where it counts.</strong> Boxes start with Michie's 4/3/2/1 beads per move and hold at most 56, the size of a real tray. Apart from box #1, which refills by default, an empty box makes MENACE resign, as in the original, so you can watch it give up in positions it has learned are lost.</li>
+  </ul>
+
+  <h2>What's in it</h2>
+  <ul>
+    <li><strong>The cabinet.</strong> Every move is animated: pull the box, shake it, draw a bead, play, then add or confiscate beads. Beads roll around their trays in a small physics simulation.</li>
+    <li><strong>Training.</strong> Watch it learn game by game, or fast-forward thousands of games against a random player, a sloppy expert or a perfect player, with a live learning curve.</li>
+    <li><strong>Inspector.</strong> Open any of the 304 boxes to see its position and beads, or light up the boxes MENACE can still reach after training.</li>
+    <li><strong>Learn mode.</strong> A short guided tour of how the machine works.</li>
+  </ul>
+
+  <h2>Stack</h2>
+  <p class="stack">JavaScript, Three.js, Vite, Node tests, GitHub Actions and Pages</p>
+</main>
+</div>
+</body>
+</html>
