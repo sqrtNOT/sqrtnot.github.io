@@ -43,6 +43,12 @@
 
   <p><strong><a href="https://github.com/sqrtNOT/RSS-Automated">Source on GitHub</a></strong> - the original version is on the <a href="https://github.com/sqrtNOT/RSS-Automated/tree/legacy">legacy branch</a></p>
 
+  <figure class="shot">
+    <a href="rss-automated.webp"><img src="rss-automated.webp" width="1440" height="900" loading="lazy"
+      alt="RSS-automated with one YouTube channel's feed open: channels in the sidebar, the channel's videos with download and dismiss buttons in the middle, and the selected video's details on the right."></a>
+    <figcaption>One channel's feed, set to manual review. Click for full size.</figcaption>
+  </figure>
+
   <h2>How it works</h2>
   <ul>
     <li><strong>The official feed, no scraping.</strong> YouTube still publishes an RSS feed for every channel. There's no API key and no HTML parsing. The feed only lists a channel's last 15 uploads, so a backfill command pages through the full uploads playlist with yt-dlp to catch anything missed.</li>

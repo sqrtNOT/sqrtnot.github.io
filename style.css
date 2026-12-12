@@ -124,3 +124,14 @@ blockquote.sample {
 }
 
 footer { color: var(--muted); font-size: 14px; padding-block: 0 40px; }
+
+/* screenshots */
+.shot { margin: 20px 0 28px; }
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.shot figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
