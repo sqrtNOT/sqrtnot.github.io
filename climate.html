@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Testing a permaculture rule of thumb - sqrtNOT</title>
+<meta name="description" content="Testing Geoff Lawton's permaculture rule of thumb - 100 m of elevation is like 1 degree of latitude - against global climate data, and finding a better one.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sqrtNOT">
+<meta property="og:title" content="Testing a permaculture rule of thumb - sqrtNOT">
+<meta property="og:description" content="Testing Geoff Lawton's permaculture rule of thumb - 100 m of elevation is like 1 degree of latitude - against global climate data, and finding a better one.">
+<meta property="og:url" content="https://sqrtnot.github.io/climate.html">
+<meta property="og:image" content="https://sqrtnot.github.io/og-image.png">
+<meta property="og:image:width" content="600">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="sqrtNOT logo">
+<meta name="twitter:card" content="summary">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="name" href="./">sqrtNOT</a>
+  <nav>
+    <a href="planfacts.html">Planfacts</a>
+    <a href="graded-reader.html">Graded readers</a>
+    <a href="dead-weight.html">Dead Weight</a>
+    <a href="menace.html">MENACE</a>
+    <a href="rss-automated.html">RSS-automated</a>
+    <a href="climate.html" aria-current="page">Climate rules</a>
+  </nav>
+</header>
+
+<main>
+  <h1>Testing a permaculture rule of thumb</h1>
+  <p class="meta">Personal project - data analysis</p>
+
+  <p>Permaculture designers look for "climate analogs" - places with a similar climate to yours - to find plants that will grow. Geoff Lawton, following Bill Mollison's <em>Designers' Manual</em>, gives a rule for adjusting for altitude:</p>
+  <blockquote>Every 100 m of elevation is like moving one degree of latitude farther from the equator.</blockquote>
+  <p>(<a href="https://www.youtube.com/watch?v=pbEy9BTfjhE&amp;t=128s">his PDC climate recap, at 2:08</a>). I wanted to know how well that holds, where it breaks, and what the real number is.</p>
+
+  <p><strong><a href="https://github.com/sqrtNOT/Climate">Source on GitHub</a></strong></p>
+
+  <h2>Data and method</h2>
+  <p>WorldClim 2.1 at 10 arc-minutes (about 18 km): annual mean temperature and elevation for every land cell. Land only, since this is about plants.</p>
+  <p>For each 1-degree band of latitude I fit a straight line of temperature against elevation. That gives every latitude a general trend - a sea-level temperature and a cooling rate with altitude - so the rule gets compared with the data's own generalization, not with individual places that happen to sit next to a warm current.</p>
+
+  <h2>Lawton's rule against the trend</h2>
+  <figure class="shot">
+    <a href="climate-lawton-vs-trend.webp"><img src="climate-lawton-vs-trend.webp" width="1725" height="733" loading="lazy"
+      alt="World map of the data's trend minus Lawton's prediction. Mid-latitude mountains like Tibet, the Rockies and the Andes are deep red; tropical Africa, the Amazon and New Guinea are blue."></a>
+    <figcaption>Red = the data's trend is warmer than the rule predicts, blue = colder. Click for full size.</figcaption>
+  </figure>
+  <p>Two clear biases. Mountains between about 25 and 45 degrees - Tibet, the Rockies, the Andes, Iran - come out 4-5 C warmer than the rule says. Tropical highlands come out colder.</p>
+
+  <h2>Why</h2>
+  <figure class="shot">
+    <a href="climate-fits.webp"><img src="climate-fits.webp" width="1187" height="1300" loading="lazy"
+      alt="Three charts by latitude: sea-level temperature, flat from about 20 S to 20 N then falling; cooling per km of elevation, steady around 4.5 to 5 C; and the implied metres per degree of latitude, ranging from about 50 to 300."></a>
+    <figcaption>Top: sea-level temperature by latitude. Middle: cooling per km of elevation. Bottom: the metres-per-degree number the data implies.</figcaption>
+  </figure>
+  <p>The altitude half of the rule is fine. Land cools about 4.5-5 C per 1000 m at nearly every latitude.</p>
+  <p>The latitude half is the problem. A degree of latitude isn't worth a fixed amount of temperature. Sea level is about the same temperature from 20 S to 20 N, then drops about 0.7 C per degree outside the tropics. So "one degree farther out" means almost no cooling in the tropics and a lot in the subtropics, and the metres-per-degree number the data implies swings from about 50 to over 200 depending on where you are. Lawton's 100 m is right around 20-25 degrees and wrong elsewhere.</p>
+
+  <h2>A better rule</h2>
+  <p>Count latitude from the edge of the tropics instead of the equator:</p>
+  <blockquote>Measure latitude from the tropic line, not the equator - anywhere inside the tropics counts as zero. Every 150 m up is one more degree out.</blockquote>
+  <p>As temperature: about 26 C at sea level in the tropics, minus 0.7 C per degree past the tropic line, minus 5 C per 1000 m.</p>
+  <p>Example: a farm at 1500 m and 35 N is 11.5 degrees past the tropic, plus 10 for altitude - like sea level at about 45 N, around 11 C. A farm at 2000 m on the equator is like sea level about 13 degrees outside the tropics, around 17 C. Lawton's version puts it at 20 degrees and 28 C.</p>
+  <p>On land above 500 m, the typical error against actual temperatures drops from 5.5 C to 3.6 C.</p>
+
+  <figure class="shot">
+    <a href="climate-rule-map.webp"><img src="climate-rule-map.webp" width="1725" height="733" loading="lazy"
+      alt="World map of actual temperature minus the new rule's prediction. Mountains no longer stand out. Scandinavia, the Sahara and Arabia are red; Siberia, Manchuria and northern Canada are blue."></a>
+    <figcaption>The new rule against actual temperatures. Red = hotter than predicted, blue = colder.</figcaption>
+  </figure>
+  <p>Mountains don't stand out anymore. What's left is the ocean. Scandinavia and Western Europe sit on the Gulf Stream and run warm, deserts run warm, and continental interiors like Siberia, Manchuria and northern Canada run cold. That's the maritime and continental effect Lawton describes without numbers, and the rule leaves it out on purpose.</p>
+
+  <h2>The practical version</h2>
+  <p>If you can look up one number, this beats both:</p>
+  <blockquote>Take the average temperature of the nearest low-lying land at your latitude and subtract 5 C per 1000 m.</blockquote>
+  <p>The lowland town already includes your coast or continental effect, so you get the local correction for free.</p>
+
+  <h2>Caveats</h2>
+  <ul>
+    <li>WorldClim fills the gaps between weather stations partly using elevation, so some of the altitude relationship is built into the grid. Checking against raw station records is next.</li>
+    <li>This is annual mean temperature. Plants care about frost, summer heat, rainfall and day length too, and a tropical highland at 17 C has no winter, which a sea-level place at 17 C does.</li>
+    <li>Beyond about 50 degrees, ocean and continental effects swamp everything and no simple rule does well.</li>
+  </ul>
+
+  <h2>Stack</h2>
+  <p class="stack">Python, NumPy, rasterio, Matplotlib, WorldClim 2.1</p>
+</main>
+<footer>sqrtNOT - <a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a></footer>
+</div>
+</body>
+</html>
