@@ -21,74 +21,72 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<div class="wrap">
-<header class="site">
-  <a class="name" href="./">sqrtNOT</a>
-  <nav>
-    <a href="planfacts.html">Planfacts</a>
-    <a href="graded-reader.html">Graded readers</a>
-    <a href="dead-weight.html">Dead Weight</a>
-    <a href="menace.html">MENACE</a>
-    <a href="rss-automated.html">RSS-automated</a>
-    <a href="climate.html">Climate rules</a>
-  </nav>
+<div class="wrap wide">
+<header class="hero">
+  <h1>sqrtNOT</h1>
+  <p class="lede">AI engineer. I build document AI that runs in production, and on my own time I make things with open-weight models and reinforcement learning.</p>
+  <p class="links"><a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a> - <a href="https://github.com/sqrtNOT">GitHub</a></p>
 </header>
 
 <main>
-  <h1>sqrtNOT</h1>
-  <p class="meta">AI engineer - <a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a></p>
-
-  <p>I build document AI and data-extraction systems that run in production. Most recently I was the sole engineer on Planfacts at Plansight, which turned 100+ page insurance PDFs into structured data and cut the cost of data entry by 80%.</p>
-
-  <p>Before that I automated PDF extraction at Threeflow, wrote data science curriculum at TripleTen, and translated Japanese for about a decade. I'm finishing an M.S. in Data Science at Purdue, expected May 2027.</p>
-
-  <p>On my own time I build with open-weight models and reinforcement learning - a Japanese graded-reader generator that controls the model at the logit level, a game playtested by PPO agents, and a matchbox machine that learns tic-tac-toe.</p>
-
-  <h2>Projects</h2>
-  <ul class="projects">
-    <li>
-      <a href="planfacts.html">
-        <span class="t">Planfacts</span>
-        <span class="s">Plansight - Dec 2023 - Mar 2026</span>
-        <span class="d">Document extraction for insurance PDFs. Classifiers, custom models, regex and LLMs, with an eval harness and human review. Review went from 2 hours per document to 2 minutes.</span>
-      </a>
+  <ul class="tiles">
+    <li class="tile">
+      <img src="thumbs/planfacts.webp" width="800" height="600" alt="Illustration: a stack of insurance PDF pages turned into a checked list of plan fields">
+      <span class="chip">Work - Plansight</span>
+      <div class="body">
+        <h2><a href="planfacts.html">Planfacts</a></h2>
+        <p>Reads 100+ page insurance PDFs so people don't have to. Review went from 2 hours a document to 2 minutes.</p>
+      </div>
     </li>
-    <li>
-      <a href="graded-reader.html">
-        <span class="t">Japanese graded-reader generator</span>
-        <span class="s">Personal - in progress</span>
-        <span class="d">Generates books limited to a fixed vocab and grammar set, using logit-level control of open-weight models.</span>
-      </a>
+    <li class="tile">
+      <img src="thumbs/dead-weight.webp" width="800" height="600" alt="Dead Weight mid-run: a blue mech surrounded by hundreds of zombies and the corpse piles they leave">
+      <span class="chip">Browser game</span>
+      <a class="play" href="https://sqrtnot.github.io/Dead-Weight/">Play</a>
+      <div class="body">
+        <h2><a href="dead-weight.html">Dead Weight</a></h2>
+        <p>A horde-survival game where every zombie you kill piles up into terrain. Balanced by PPO agents that play it.</p>
+      </div>
     </li>
-    <li>
-      <a href="dead-weight.html">
-        <span class="t">Dead Weight</span>
-        <span class="s">Personal - browser game</span>
-        <span class="d">A horde-survival game where the zombies you kill pile up into terrain. Balanced with a scripted bot and PPO agents that play the real game headless.</span>
-      </a>
+    <li class="tile">
+      <img src="thumbs/menace.webp" width="800" height="600" alt="The MENACE cabinet of 304 matchboxes above a wooden tic-tac-toe board">
+      <span class="chip">3D simulation</span>
+      <a class="play" href="https://sqrtnot.github.io/MENACE/">Play</a>
+      <div class="body">
+        <h2><a href="menace.html">MENACE</a></h2>
+        <p>304 matchboxes full of beads that learn tic-tac-toe. A 3D replica of Donald Michie's 1961 machine.</p>
+      </div>
     </li>
-    <li>
-      <a href="menace.html">
-        <span class="t">MENACE</span>
-        <span class="s">Personal - browser 3D simulation</span>
-        <span class="d">A 3D replica of Donald Michie's 1961 matchbox machine that learns tic-tac-toe by reinforcement learning. Play it, train it, and open its 304 boxes.</span>
-      </a>
+    <li class="tile">
+      <img src="thumbs/graded-reader.webp" width="800" height="600" alt="Illustration: a page of simple Japanese with a level badge, vocab meter and grammar list">
+      <span class="chip">In progress</span>
+      <div class="body">
+        <h2><a href="graded-reader.html">Japanese graded readers</a></h2>
+        <p>Japanese books written only with words a learner knows, enforced inside the model's logits.</p>
+      </div>
     </li>
-    <li>
-      <a href="rss-automated.html">
-        <span class="t">RSS-automated</span>
-        <span class="s">Personal - Linux desktop app</span>
-        <span class="d">Keeps track of RSS feeds and what you download from them, with YouTube support through yt-dlp. Per-feed rules, a review inbox, and failure handling that can tell a broken yt-dlp from a rate limit.</span>
-      </a>
+    <li class="tile">
+      <img src="thumbs/climate.webp" width="800" height="600" alt="World map of where a simple temperature rule runs hot or cold">
+      <span class="chip">Data analysis</span>
+      <div class="body">
+        <h2><a href="climate.html">Is 100 m worth 1 degree?</a></h2>
+        <p>Testing a permaculture rule of thumb against global climate data. The altitude half holds up.</p>
+      </div>
     </li>
-    <li>
-      <a href="climate.html">
-        <span class="t">Testing a permaculture rule of thumb</span>
-        <span class="s">Personal - data analysis</span>
-        <span class="d">Checks "100 m of elevation = 1 degree of latitude" against global climate data. The altitude half holds up, the latitude half doesn't, and a tropics-based version cuts the error by a third.</span>
-      </a>
+    <li class="tile">
+      <img src="thumbs/rss-automated.webp" width="800" height="600" alt="RSS-automated showing a YouTube channel's videos and one video's details">
+      <span class="chip">Desktop app</span>
+      <div class="body">
+        <h2><a href="rss-automated.html">RSS-automated</a></h2>
+        <p>Keeps track of feeds and downloads, YouTube included, and can tell a broken yt-dlp from a rate limit.</p>
+      </div>
     </li>
   </ul>
+
+  <section class="about">
+    <h2>About</h2>
+    <p>Most recently I was the sole engineer on Planfacts at Plansight, which turned 100+ page insurance PDFs into structured data and cut the cost of data entry by 80%.</p>
+    <p>Before that I automated PDF extraction at Threeflow, wrote data science curriculum at TripleTen, and translated Japanese for about a decade. I'm finishing an M.S. in Data Science at Purdue, expected May 2027.</p>
+  </section>
 </main>
 <footer>sqrtNOT - <a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a></footer>
 </div>
