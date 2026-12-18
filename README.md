@@ -16,4 +16,4 @@ Add a `CNAME` file containing the domain, point DNS at GitHub Pages (A records t
 
 ## Graded-reader samples
 
-`graded-reader.html` has a commented-out Samples block at the bottom - drop excerpts in there.
+`graded-reader.html` shows a level 1 story next to the same brief written without the mask, and a level 6 story. Both are unedited generator output.

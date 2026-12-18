@@ -185,3 +185,13 @@ blockquote:not(.sample) {
 .wrap.wide footer { text-align: center; }
 @media (prefers-reduced-motion: reduce) { .tile, .tile:hover { transition: none; transform: none !important; } }
 @media (max-width: 480px) { .hero { padding-top: 40px; } .hero h1 { font-size: 38px; } }
+
+/* graded-reader side-by-side */
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 16px 0 8px; }
+.pair figure { margin: 0; }
+.pair figcaption { font-weight: 650; font-size: 15px; margin-bottom: 6px; }
+.pair blockquote.sample { font-size: 16px; line-height: 1.8; }
+.pair .meta { font-size: 14px; margin: 0; }
+mark { background: color-mix(in srgb, var(--accent) 25%, transparent); color: inherit; border-radius: 3px; padding: 0 2px; }
+.en { color: var(--muted); font-style: italic; font-size: 15px; }
+@media (max-width: 600px) { .pair { grid-template-columns: 1fr; } }

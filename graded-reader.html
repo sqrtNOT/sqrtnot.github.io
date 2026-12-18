@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Japanese graded readers - sqrtNOT</title>
-<meta name="description" content="A generator for Japanese graded readers using logit-level control of open-weight models.">
+<meta name="description" content="A generator for Japanese graded readers: stories that use only the words and grammar a learner has, enforced token by token inside an open-weight model.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sqrtNOT">
 <meta property="og:title" content="Japanese graded readers - sqrtNOT">
-<meta property="og:description" content="A generator for Japanese graded readers using logit-level control of open-weight models.">
+<meta property="og:description" content="A generator for Japanese graded readers: stories that use only the words and grammar a learner has, enforced token by token inside an open-weight model.">
 <meta property="og:url" content="https://sqrtnot.github.io/graded-reader.html">
 <meta property="og:image" content="https://sqrtnot.github.io/og-image.png">
 <meta property="og:image:width" content="600">
@@ -29,31 +29,90 @@
 
 <main>
   <h1>Japanese graded-reader generator</h1>
-  <p class="meta">Personal project - in progress</p>
+  <p class="meta">Personal project - in progress - code not public</p>
 
-  <p>Graded readers are books written with a fixed set of vocab and grammar, so a learner can read them without a dictionary. This generates them.</p>
+  <p>A graded reader is a book written with a fixed set of words and grammar, so a learner can read it without a dictionary. This generates them: short stories, levelled, where every word and every grammar point is guaranteed to be one the learner has.</p>
 
-  <h2>Why not just prompt a frontier model</h2>
-  <p>You can tell a model to only use beginner words and it mostly will. Mostly isn't good enough for a learner - it has to be guaranteed. That takes more control over the logits than frontier APIs allow, so this runs on open-weight models.</p>
+  <div class="stats">
+    <div class="stat"><b>0</b><span>words or grammar outside the level, by construction</span></div>
+    <div class="stat"><b>7 levels</b><span>about 1,100 words, each level about 150 new</span></div>
+    <div class="stat"><b>1,050</b><span>stories written at level 7 to choose level 8's words</span></div>
+    <div class="stat"><b>96.7%</b><span>of level 7 briefs ended in a passing story</span></div>
+  </div>
+
+  <h2>Why not just prompt a model</h2>
+  <p>Tell a model to write for beginners and it mostly will. Mostly isn't good enough: one unknown word per paragraph and the learner is back in the dictionary. Here is the same brief - a level 1 diary, new word 料理 (cooking) - written by the same model both ways.</p>
+
+  <div class="pair">
+    <figure>
+      <figcaption>Prompted only</figcaption>
+      <blockquote class="sample" lang="ja">今日、私は家で料理の本をさがしました。<br>部屋の中をさがしました<mark>が</mark>、本が見つかりませんでした。<br>少し悲しい<mark>気持ち</mark>でした。<br>そして、机の下を見ました。<br>そこには料理の本がありました。<br>とても嬉しいです。<br>料理はご飯を作る<mark>ため</mark>のものです。<br>私の料理の本は<mark>無事</mark>でした。</blockquote>
+      <p class="meta">4 things the learner hasn't met: が as "but" and 気持ち (level 2), 無事 (level 6), ため (not in the course).</p>
+    </figure>
+    <figure>
+      <figcaption>Generated under the mask</figcaption>
+      <blockquote class="sample" lang="ja">私は花子です。<br>今日は家の中で料理の本を探しました。<br>料理をすることが好きだから、その本はとても大切です。<br>でも、部屋の中を見ても、料理の本が見つかりませんでした。<br>少し悲しいです。<br>そして、机の下を見ました。<br>そこに料理の本がありました。<br>見つけたので、とても嬉しいです。</blockquote>
+      <p class="meta">Every word is level 1. Unedited.</p>
+    </figure>
+  </div>
+  <p class="en">"I'm Hanako. Today I looked for my cookbook at home. I like cooking, so that book matters to me. But I looked all around my room and couldn't find it. I'm a bit sad. Then I looked under the desk. The cookbook was there. I found it, so I'm very happy."</p>
+
+  <p>A guarantee needs control over every token the model writes, which frontier APIs don't give. So this runs a 27B open-weight model (Qwen, 4-bit) through llama.cpp on one 24 GB GPU at home, with a decoder I wrote around it.</p>
 
   <h2>How it works</h2>
+  <div class="flow" aria-label="Generation pipeline">
+    <div class="box">Brief<small>level, genre, style, the next level's word to teach</small></div>
+    <div class="arrow">&darr;</div>
+    <div class="box">Ideas and plans, unmasked<small>5 story ideas, then 3 plans in Japanese; a critic model picks the best plan</small></div>
+    <div class="arrow">&darr;</div>
+    <div class="box">Masked draft, one sentence at a time<small>4 candidates per sentence, batched on the GPU; rewind when the mask paints the model into a corner</small></div>
+    <div class="arrow">&darr;</div>
+    <div class="split">
+      <div class="box">Checker<small>every word and form</small></div>
+      <div class="box">Guessing test<small>can the new word be guessed from context?</small></div>
+      <div class="box">Critic<small>6 aspects, judged 3 times</small></div>
+    </div>
+    <div class="arrow">&darr;</div>
+    <div class="box">Best of 3 passing drafts<small>to a human review queue</small></div>
+    <div class="loop">Every story is also written once without the mask. The words it reached for that the level didn't have become the next level's word list.</div>
+  </div>
+
   <ul>
-    <li><strong>Grammar masks</strong> so only allowed words and grammar can be output at all.</li>
-    <li><strong>Beam search</strong> over candidate sentences, dropping any beam that needs a word it can't have.</li>
-    <li><strong>Rewind and retry</strong> when a token is too unlikely to sound natural, instead of forcing an awkward sentence.</li>
-    <li><strong>A log of failed generations.</strong> Words the model kept reaching for are the best candidates for the next level up.</li>
+    <li><strong>The mask works on bytes, not tokens.</strong> Qwen's tokens cross word boundaries and split rarer kanji, so the allowed set is a trie of every permitted word form - each word run through each unlocked conjugation, about 1,100 words into about 30,000 forms - matched against the bytes each token would add.</li>
+    <li><strong>Rewinding.</strong> A mask can force a word halfway: the model starts かかります (takes time), か is allowed, and the only allowed way to finish is りんご (apple). When the allowed tokens hold almost none of the model's probability mid-word, the decoder backs up to the last whole word, bans the token that started the bad path and carries on.</li>
+    <li><strong>The checker runs inside the loop.</strong> A morphological analyser (SudachiPy) can read two allowed pieces as one grammar point the level doesn't have, like 書いて + あった. So each time a word completes, the decoder checks the sentence so far with the same rules as the final check.</li>
+    <li><strong>Best of 4, per sentence.</strong> Each sentence is sampled four times from the same prefix and the one the model finds most natural - highest unmasked log-probability - is kept. A bad sentence costs one sentence, not a whole draft. Four cost about 1.5x one on the GPU, since decoding is limited by reading the weights.</li>
+    <li><strong>New words have to be taught, not just used.</strong> Each draft's new word is blanked out and the model guesses it from context. A draft fails if neither the word nor anything close is among its five guesses; a draft that fails only this gets one sentence added that shows what the word means, instead of being thrown away.</li>
+    <li><strong>The critic reads probabilities, not text.</strong> Scores come from the model's probabilities over the digits 1-5, so a 3 that nearly was a 4 counts as 3.5. One judging repeated at r = 0.69; the mean of three at about 0.87, so each draft is judged three times.</li>
   </ul>
 
-  <h2>Status</h2>
-  <p>Not finished, but it's already generating readers locally. The code isn't public.</p>
+  <h2>Levels built from what the stories wanted</h2>
+  <p>Levels 1-5 were hand-made placeholders. From level 6 on, the curriculum builds itself: write about 1,000 stories at level N, pool what the unmasked drafts reached for and what the mask cut off, and the most-wanted words become level N+1.</p>
+  <p>The selection rule was written down before the first level ran: a word goes in if at least 1% of stories reached for it, it's a real dictionary word a learner would study, and the level can't already say the same thing as naturally with a word it has (尋ねる, to inquire, stays out while 聞く, to ask, is in). Both verbs of a pair go in together (混ざる and 混ぜる, to get mixed and to mix). Grammar the stories wanted - よう, かもしれない, ながら - is logged for later.</p>
+  <p>It runs unattended on the GPU's spare time, behind a small gate that pauses the job whenever anything else needs the card. Level 6: 1,075 stories, 96.3% passed, critic mean 6.76/10. Level 7: 1,050 stories, 96.7% passed, 6.86.</p>
 
-  <!--
-  SAMPLES: add a short excerpt or two here once picked, e.g.
+  <h2>Testing changes</h2>
+  <p>Every change to generation is an A/B at fixed seeds, with the decision rule written before the results come in. Plenty of ideas lost and were turned off:</p>
+  <ul>
+    <li><strong>Writer personas</strong> ("you are a mystery writer known for clues that play fair") made better plans, but the mask filtered out what made them better, and level 1 got worse.</li>
+    <li><strong>Rewriting from an unmasked draft</strong> instead of from the plan was slower and no better.</li>
+    <li><strong>A polish pass</strong> that rewrote the least natural sentences scored the same and cost about 15 seconds a story.</li>
+    <li><strong>Showing the critic the word list</strong> made it police the list, mostly wrongly, instead of judging the Japanese. It now sees only the story.</li>
+  </ul>
+  <p>For an outside view, stories are also rated blind by Claude prompted in Japanese as a native editor of graded readers, on grammar, naturalness, sense and story (out of 20). The two level 1 stories on this page scored 17 and 16.</p>
 
-  <h2>Samples</h2>
-  <blockquote class="sample" lang="ja">...</blockquote>
-  <p class="meta">Level X - N words, M grammar points</p>
-  -->
+  <h2>A level 6 story</h2>
+  <blockquote class="sample" lang="ja">冬が来た。川の水は冷たかった。魚は川で泳いだ。水の上に氷ができた。魚は氷を見た。「寒いね」と魚は言った。魚は暖かい海を思い出した。海では自由に泳ぐことができた。魚は少し寂しかった。しかし、魚は自分に約束をした。「春まで待つ」と決めた。毎日、魚は川の中で待った。ある日、川のそばに小さな葉が出た。緑の葉だった。魚は驚いた。「春が近いのだ」と思った。やがて、春が来た。氷が溶けた。川の水が温かくなった。魚は嬉しくて泳いだ。待つことには意味があるのだと、魚は感じた。</blockquote>
+  <p class="en">A fable: winter, a river freezing over, a fish remembering the warm sea and promising itself to wait for spring - until one day a green leaf appears by the bank. Unedited; rated 16/20.</p>
+
+  <h2>What's still weak</h2>
+  <ul>
+    <li>The stories are correct more often than they are good. Twist endings without much twist, morals stated outright. The critic's lowest aspect is usually whether a story works as its kind.</li>
+    <li>No learner has used it yet. The reader app and the review queue for generated books exist but are early.</li>
+  </ul>
+
+  <h2>Stack</h2>
+  <p class="stack">Python, llama.cpp, Qwen (27B, 4-bit), SudachiPy, JMdict, FastAPI, PostgreSQL, Next.js, Docker, ROCm on a Radeon 7900 XTX</p>
 </main>
 <footer>sqrtNOT - <a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a></footer>
 </div>
