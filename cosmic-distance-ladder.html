@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The cosmic distance ladder - sqrtNOT</title>
+<meta name="description" content="How Far? An interactive zoom from the size of the Earth to the edge of the observable universe, where you take each measurement yourself and see your errors carry up the ladder.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sqrtNOT">
+<meta property="og:title" content="The cosmic distance ladder - sqrtNOT">
+<meta property="og:description" content="How Far? An interactive zoom from the size of the Earth to the edge of the observable universe, where you take each measurement yourself and see your errors carry up the ladder.">
+<meta property="og:url" content="https://sqrtnot.github.io/cosmic-distance-ladder.html">
+<meta property="og:image" content="https://sqrtnot.github.io/og/cosmic-distance-ladder.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="The supernova rung: thousands of real galaxies on the left, a light curve being fitted on the right">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="name" href="./">sqrtNOT</a>
+  <nav><a href="./">&larr; All projects</a></nav>
+</header>
+
+<main>
+  <h1>How far? The cosmic distance ladder</h1>
+  <p class="meta">Personal project - interactive explainer in the browser</p>
+
+  <p>An interactive zoom from the size of the Earth to the edge of the observable universe, about how each distance is measured rather than what it is. At every rung you take the measurement yourself - read a shadow, line up a parallax shift, fit a supernova's light curve - do the maths, and compare your answer with the first historical measurement and the modern one, with error bars.</p>
+
+  <p><strong><a href="https://sqrtnot.github.io/cosmic-distance-ladder/">Try it in your browser</a></strong> - <a href="https://github.com/sqrtNOT/cosmic-distance-ladder">source on GitHub</a></p>
+
+  <figure class="shot">
+    <a href="cosmic-distance-ladder.webp"><img src="cosmic-distance-ladder.webp" width="1440" height="900" loading="lazy"
+      alt="The type Ia supernova rung. On the left, a cloud of real galaxies with the Coma Cluster, Hubble's 1929 value and your measurement marked. On the right, a supernova light curve with sliders for peak brightness and decline, and the distance worked out from your fit."></a>
+    <figcaption>Rung 6: fit a supernova's light curve to get its distance. The cloud is about 43,500 real galaxies from the 2MASS Redshift Survey. Click for full size.</figcaption>
+  </figure>
+
+  <h2>The rungs</h2>
+  <ul>
+    <li><strong>Earth's radius.</strong> Drag a marker to where a stick's noon shadow ends at Alexandria, as Eratosthenes did around 240 BC.</li>
+    <li><strong>The Moon.</strong> Two observers an Earth radius apart photograph the Moon against the Pleiades at the same moment. Find its shift between the blinking exposures.</li>
+    <li><strong>The Astronomical Unit.</strong> Find the centre of Mars in two exposures from two continents at its 1672 opposition. The wobbling disc is why astronomers then had errors of about 10%.</li>
+    <li><strong>Nearby stars.</strong> Measure 61 Cygni's shift in photos taken six months apart, against real Gaia field stars, as Bessel did in 1838.</li>
+    <li><strong>Andromeda.</strong> Fold 55 nights of a Cepheid's brightness until the right period turns them into one clean curve, then use Leavitt's law, as Hubble did in 1925.</li>
+    <li><strong>Distant galaxies.</strong> Fit a template to a type Ia supernova's light curve: how bright it peaks and how fast it fades give its distance.</li>
+    <li><strong>The observable universe.</strong> Fit a line through 42 supernovae placed at the distances your ladder gives them. The slope is the Hubble constant, which you then compare with the cosmic microwave background.</li>
+  </ul>
+
+  <h2>Your errors carry up</h2>
+  <p>Each rung is calibrated by the ones below it, using your own results, not the textbook values. The Moon's distance is measured in Earth radii, so your shadow reading carries into it; your parallax sets the zero point for the Cepheids, and your Cepheids calibrate the supernovae. A strip along the bottom shows your error against the modern value at every rung, so you can watch a small mistake at the bottom grow on the way up.</p>
+  <p>The last rung is the exception. The microwave background doesn't depend on anything below it, which is why its disagreement with the ladder - the Hubble tension - matters.</p>
+  <p>Each rung also lists its assumptions and has "what if" switches: turn dust extinction on or off, use Hubble's 1925 Cepheid calibration, or account for Syene being 0.36 degrees off the Tropic. There's also a short quiz.</p>
+
+  <h2>Real data</h2>
+  <ul>
+    <li><strong>Stars:</strong> every catalogued star within 60 parsecs, plus naked-eye stars out to 2 kiloparsecs, from the HYG database, placed at their real distances.</li>
+    <li><strong>Galaxies:</strong> about 43,500 from the 2MASS Redshift Survey, placed by redshift.</li>
+    <li><strong>61 Cygni's field</strong> from Gaia DR3, and <strong>Mars on 1 October 1672</strong> from JPL Horizons: its position, orientation and size that night.</li>
+    <li><strong>The Milky Way's arms</strong> from published spiral fits, and planet maps from Solar System Scope.</li>
+  </ul>
+  <p>Large-scale structure beyond about 300 megaparsecs, the supernova's host galaxy and the Solar System's orientation in the map are illustrative, and the page says so.</p>
+
+  <h2>Stack</h2>
+  <p class="stack">JavaScript and Canvas 2D in one HTML file, Python for the data build, HYG, 2MRS, Gaia DR3, JPL Horizons</p>
+</main>
+<footer>sqrtNOT - <a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a></footer>
+</div>
+</body>
+</html>

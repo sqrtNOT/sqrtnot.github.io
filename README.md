@@ -1,6 +1,6 @@
 # Portfolio site
 
-Plain static HTML/CSS, no build step. Pages: `index.html` (a tile per project, then about), `planfacts.html`, `graded-reader.html`, `dead-weight.html`, `menace.html`, `rss-automated.html`, `climate.html`, `jhover.html`.
+Plain static HTML/CSS, no build step. Pages: `index.html` (a tile per project, then about), `planfacts.html`, `graded-reader.html`, `dead-weight.html`, `menace.html`, `rss-automated.html`, `climate.html`, `jhover.html`, `cosmic-distance-ladder.html`.
 
 Live at https://sqrtnot.github.io (repo `sqrtNOT/sqrtnot.github.io`, Pages serves `main` from the root).
 
