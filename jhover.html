@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jhover - sqrtNOT</title>
+<meta name="description" content="Jhover: a HexChat plugin that shows a Japanese dictionary popup for the word under the mouse, tracing conjugated forms back to the dictionary form.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sqrtNOT">
+<meta property="og:title" content="Jhover - sqrtNOT">
+<meta property="og:description" content="Jhover: a HexChat plugin that shows a Japanese dictionary popup for the word under the mouse, tracing conjugated forms back to the dictionary form.">
+<meta property="og:url" content="https://sqrtnot.github.io/jhover.html">
+<meta property="og:image" content="https://sqrtnot.github.io/og/jhover.jpg">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="600">
+<meta property="og:image:alt" content="HexChat with a dictionary popup open over the Japanese word 食べられなかった">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="name" href="./">sqrtNOT</a>
+  <nav><a href="./">&larr; All projects</a></nav>
+</header>
+
+<main>
+  <h1>Jhover</h1>
+  <p class="meta">Personal project - HexChat plugin in C</p>
+
+  <p>Hold Shift and point at Japanese text in HexChat, and a popup shows dictionary entries for the word under the pointer, the way rikaikun and Yomichan do in a browser. Conjugated words are traced back to their dictionary form, so 食べられなかった (couldn't eat) finds 食べる (to eat). The popup uses the chat's own colors and font.</p>
+
+  <p><a href="https://github.com/sqrtNOT/Hexchat-Jhover">Source on GitHub</a></p>
+
+  <figure class="shot">
+    <a href="jhover.webp"><img src="jhover.webp" width="1280" height="680" loading="lazy"
+      alt="HexChat in a Japanese practice channel. The pointer is on 食べられなかった, and a popup lists 食べる (to eat) traced through passive or potential, negative and past, then 食べられる and 食."></a>
+    <figcaption>Taken from a real HexChat running the plugin, connected to a scripted test server. Click for full size.</figcaption>
+  </figure>
+
+  <h2>Getting at the text</h2>
+  <p>HexChat's plugin API has no hover events and no way to ask which character is under the mouse. So the plugin finds HexChat's chat widget in the GTK window tree, listens to mouse motion itself, and maps the pointer to a character with a copy of HexChat's own hit-testing code.</p>
+  <p>That means reading HexChat's private structs, which would turn into garbage on a different build. The plugin is compiled against the headers of HexChat 2.16.2, the final release, and at load time checks both the version HexChat reports and the size of its chat widget. If either doesn't match, it stays switched off instead of crashing your IRC client.</p>
+
+  <h2>The lookup</h2>
+  <ul>
+    <li><strong>Longest word first.</strong> It takes up to 20 characters from the pointer and tries the longest prefix first, then shorter ones.</li>
+    <li><strong>Deinflection by rules.</strong> A rule table covers godan and ichidan verbs, する, 来る and i-adjectives, through negative, past, polite, te-form, potential, passive, causative, volitional, -ba, -tara, たい and te-form auxiliaries like ている and てしまう. Rules chain, so 書いちゃった goes to 書いちゃう, 書いて, then 書く. A candidate only counts if the dictionary entry has the matching part of speech.</li>
+    <li><strong>No load time.</strong> JMdict is converted to a sorted index that is memory-mapped and binary-searched instead of loaded, so it uses little memory and even the longest lookup takes about 4 ms.</li>
+    <li><strong>Ranking.</strong> Longer matches first, then common words, then exact matches before deinflected ones, then frequency. Frequency comes from the spelling that matched, and kana that matches a word normally written in kanji ranks lower, so a bare しない is "don't do" and not 市内 (within the city).</li>
+  </ul>
+
+  <h2>Testing</h2>
+  <ul>
+    <li><strong>Lookups.</strong> 52 cases, from plain words through chains like 食べさせられた (was made to eat) to readings that are easy to confuse, plus robustness tests with tiny hand-made dictionaries: truncated files, missing newlines, text cut off mid-character. All of it also runs under AddressSanitizer, since a crash in a plugin takes the whole chat client down.</li>
+    <li><strong>The screenshot is reproducible.</strong> A script starts a throwaway HexChat with its own config, connects it to a scripted IRC server on localhost, points the plugin at the word and saves the window. Your real HexChat and its settings are never touched.</li>
+    <li><strong>Flicker, measured.</strong> Moving or closing the popup briefly showed grey strips of the window's theme background over a dark chat. A debug command sweeps the popup along a line of text so a screen recorder can catch it. In a 240 fps recording, frames with grey strips went from 28 to 0 after the fix.</li>
+  </ul>
+
+  <h2>Stack</h2>
+  <p class="stack">C, GTK 2, GLib, Pango, Python (dictionary build), JMdict</p>
+</main>
+<footer>sqrtNOT - <a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a></footer>
+</div>
+</body>
+</html>

@@ -13,11 +13,11 @@
 <meta property="og:title" content="Planfacts - sqrtNOT">
 <meta property="og:description" content="Planfacts: document extraction for 100+ page insurance PDFs, built as the sole engineer at Plansight.">
 <meta property="og:url" content="https://sqrtnot.github.io/planfacts.html">
-<meta property="og:image" content="https://sqrtnot.github.io/og-image.png">
-<meta property="og:image:width" content="600">
+<meta property="og:image" content="https://sqrtnot.github.io/og/planfacts.jpg">
+<meta property="og:image:width" content="800">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="sqrtNOT logo">
-<meta name="twitter:card" content="summary">
+<meta property="og:image:alt" content="Illustration: a stack of insurance PDF pages turned into a checked list of plan fields">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -73,7 +73,8 @@
   <p>Reviewer edits weren't reliable enough to train on directly, since the reviewers weren't domain experts. So we tracked where they made edits to find what the system struggled with - multi-class plans, indemnity, voluntary life - and the domain expert hand-checked the hardest documents into a golden set.</p>
   <p>An eval harness ran the whole API against that golden set and scored every change - new prompt examples, schema changes, LLM swaps across Llama, Qwen, Gemma, DeepSeek, GPT and others - on accuracy, latency and token cost. Scoring was strict: a correct value in the wrong format counted as a miss, so the 95%+ on that set of hardest-case documents is a floor for what production saw. When a new model came out we pasted in its URL, pressed a button, and about 2 hours later knew whether it should replace anything. Non-technical staff used it to run their own prompt experiments too.</p>
 
-  <h2>Prompt injection</h2>
+  <h2>PHI and prompt injection</h2>
+  <p>Document data, PHI included, was only kept for as long as the compute ran and then discarded.</p>
   <p>Every document run was self-contained: no tools, no side effects, and it could only return schema-validated fields to whoever submitted the document, then a human reviewed them. The worst an injected instruction could do was change the submitter's own results. I tested this with adversarial documents.</p>
 
   <h2>Stack</h2>

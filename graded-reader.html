@@ -13,11 +13,11 @@
 <meta property="og:title" content="Japanese graded readers - sqrtNOT">
 <meta property="og:description" content="A generator for Japanese graded readers: stories that use only the words and grammar a learner has, enforced token by token inside an open-weight model.">
 <meta property="og:url" content="https://sqrtnot.github.io/graded-reader.html">
-<meta property="og:image" content="https://sqrtnot.github.io/og-image.png">
-<meta property="og:image:width" content="600">
+<meta property="og:image" content="https://sqrtnot.github.io/og/graded-reader.jpg">
+<meta property="og:image:width" content="800">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="sqrtNOT logo">
-<meta name="twitter:card" content="summary">
+<meta property="og:image:alt" content="The level 1 story about a lost cookbook, as the generator wrote it, with the new word 料理 highlighted">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -83,13 +83,13 @@
     <li><strong>The checker runs inside the loop.</strong> A morphological analyser (SudachiPy) can read two allowed pieces as one grammar point the level doesn't have, like 書いて + あった. So each time a word completes, the decoder checks the sentence so far with the same rules as the final check.</li>
     <li><strong>Best of 4, per sentence.</strong> Each sentence is sampled four times from the same prefix and the one the model finds most natural - highest unmasked log-probability - is kept. A bad sentence costs one sentence, not a whole draft. Four cost about 1.5x one on the GPU, since decoding is limited by reading the weights.</li>
     <li><strong>New words have to be taught, not just used.</strong> Each draft's new word is blanked out and the model guesses it from context. A draft fails if neither the word nor anything close is among its five guesses; a draft that fails only this gets one sentence added that shows what the word means, instead of being thrown away.</li>
-    <li><strong>The critic reads probabilities, not text.</strong> Scores come from the model's probabilities over the digits 1-5, so a 3 that nearly was a 4 counts as 3.5. One judging repeated at r = 0.69; the mean of three at about 0.87, so each draft is judged three times.</li>
+    <li><strong>The critic reads probabilities, not text.</strong> Scores come from the model's probabilities over the digits 1-5, so a 3 that nearly was a 4 counts as 3.5.</li>
   </ul>
 
   <h2>Levels built from what the stories wanted</h2>
   <p>Levels 1-5 were hand-made placeholders. From level 6 on, the curriculum builds itself: write about 1,000 stories at level N, pool what the unmasked drafts reached for and what the mask cut off, and the most-wanted words become level N+1.</p>
   <p>The selection rule was written down before the first level ran: a word goes in if at least 1% of stories reached for it, it's a real dictionary word a learner would study, and the level can't already say the same thing as naturally with a word it has (尋ねる, to inquire, stays out while 聞く, to ask, is in). Both verbs of a pair go in together (混ざる and 混ぜる, to get mixed and to mix). Grammar the stories wanted - よう, かもしれない, ながら - is logged for later.</p>
-  <p>It runs unattended on the GPU's spare time, behind a small gate that pauses the job whenever anything else needs the card. Level 6: 1,075 stories, 96.3% passed, critic mean 6.76/10. Level 7: 1,050 stories, 96.7% passed, 6.86.</p>
+  <p>It runs unattended on the GPU's spare time, behind a small gate that pauses the job whenever anything else needs the card. Level 6: 1,075 stories, 96.3% passed, critic mean 3.38/5. Level 7: 1,050 stories, 96.7% passed, 3.43/5.</p>
 
   <h2>Testing changes</h2>
   <p>Every change to generation is an A/B at fixed seeds, with the decision rule written before the results come in. Plenty of ideas lost and were turned off:</p>

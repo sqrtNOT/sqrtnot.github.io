@@ -1,35 +1,21 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" font-family="Inter, 'Segoe UI', Roboto, Arial, sans-serif">
   <rect width="800" height="600" fill="#2f4a43"/>
-  <g transform="translate(80 70)">
-    <rect x="6" y="10" width="640" height="460" rx="12" fill="#1f322d"/>
-    <rect width="640" height="460" rx="12" fill="#fbf6ea"/>
-    <line x1="320" y1="18" x2="320" y2="442" stroke="#e5dcc8" stroke-width="2"/>
-    <g font-family="'Noto Serif CJK JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif" font-size="27" fill="#2a2722">
-      <text x="40" y="78">ねこは まどの</text>
-      <text x="40" y="128">そとを みて</text>
-      <text x="40" y="178">いました。</text>
-      <text x="40" y="248">そとは あめでした。</text>
-      <text x="40" y="318">ねこは <tspan fill="#b4442a">さんぽ</tspan>に</text>
-      <text x="40" y="368">いきたかったです。</text>
+  <rect x="46" y="46" width="716" height="520" rx="12" fill="#1f322d"/>
+  <rect x="40" y="38" width="716" height="520" rx="12" fill="#fbf6ea"/>
+  <g transform="translate(76 0)">
+    <rect y="482" width="92" height="32" rx="16" fill="#2f4a43"/>
+    <text x="46" y="503.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fbf6ea">Level 1</text>
+    <text x="110" y="504" font-size="16" fill="#5f5e58">New word: <tspan font-family="'Noto Serif CJK JP', serif" fill="#b4442a" font-weight="700">料理</tspan> (cooking)</text>
+    <g font-family="'Noto Serif CJK JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif" font-size="23" fill="#2a2722">
+      <text x="0" y="140">私は花子です。</text>
+      <text x="0" y="184">今日は家の中で<tspan fill="#b4442a" font-weight="700">料理</tspan>の本を探しました。</text>
+      <text x="0" y="228"><tspan fill="#b4442a" font-weight="700">料理</tspan>をすることが好きだから、その本はとても大切です。</text>
+      <text x="0" y="272">でも、部屋の中を見ても、<tspan fill="#b4442a" font-weight="700">料理</tspan>の本が見つかりませんでした。</text>
+      <text x="0" y="316">少し悲しいです。</text>
+      <text x="0" y="360">そして、机の下を見ました。</text>
+      <text x="0" y="404">そこに<tspan fill="#b4442a" font-weight="700">料理</tspan>の本がありました。</text>
+      <text x="0" y="448">見つけたので、とても嬉しいです。</text>
     </g>
-    <path d="M128 326 h80" stroke="#b4442a" stroke-width="3" stroke-dasharray="6 5"/>
-    <text x="40" y="430" font-size="15" fill="#8a7f6e">- 3 -</text>
-    <g transform="translate(352 40)">
-      <rect width="104" height="32" rx="16" fill="#2f4a43"/>
-      <text x="52" y="21.5" text-anchor="middle" font-size="15" font-weight="700" fill="#fbf6ea">Level 2</text>
-      <text y="74" font-size="15" fill="#8a7f6e">Vocab used</text>
-      <rect y="86" width="248" height="12" rx="6" fill="#e5dcc8"/><rect y="86" width="231" height="12" rx="6" fill="#2f4a43"/>
-      <text y="120" font-size="14" fill="#5f5e58">214 words, none outside the level</text>
-      <text y="166" font-size="15" fill="#8a7f6e">Grammar used</text>
-      <g font-family="'Noto Serif CJK JP', serif" font-size="17" fill="#2a2722">
-        <rect y="180" width="104" height="34" rx="7" fill="#ece4d2"/><text x="52" y="203" text-anchor="middle">〜ていた</text>
-        <rect x="116" y="180" width="82" height="34" rx="7" fill="#ece4d2"/><text x="157" y="203" text-anchor="middle">〜たい</text>
-        <rect y="222" width="82" height="34" rx="7" fill="#ece4d2"/><text x="41" y="245" text-anchor="middle">〜は</text>
-        <rect x="94" y="222" width="82" height="34" rx="7" fill="#ece4d2"/><text x="135" y="245" text-anchor="middle">〜を</text>
-      </g>
-      <rect y="292" width="248" height="76" rx="10" fill="#b4442a" fill-opacity=".1" stroke="#b4442a" stroke-opacity=".5"/>
-      <text x="16" y="322" font-size="14" fill="#b4442a" font-weight="700">New word this chapter</text>
-      <text x="16" y="350" font-size="15" fill="#2a2722"><tspan font-family="'Noto Serif CJK JP', serif">さんぽ</tspan>  walk</text>
-    </g>
+    <text x="640" y="504" text-anchor="end" font-size="14" fill="#8a7f6e">Generator output, unedited</text>
   </g>
 </svg>
