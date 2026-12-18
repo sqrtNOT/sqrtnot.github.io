@@ -127,7 +127,7 @@ footer { color: var(--muted); font-size: 14px; padding-block: 0 40px; }
 
 /* screenshots */
 .shot { margin: 20px 0 28px; }
-.shot img {
+.shot img, .shot video {
   display: block;
   width: 100%;
   height: auto;
