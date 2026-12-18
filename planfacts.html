@@ -43,13 +43,13 @@
   <div class="stats">
     <div class="stat"><b>2 hr to 2 min</b><span>human review per document</span></div>
     <div class="stat"><b>80% lower</b><span>monthly cost of data entry</span></div>
-    <div class="stat"><b>95%+</b><span>accuracy on all 16 lines of insurance</span></div>
+    <div class="stat"><b>95%+</b><span>field accuracy on all 16 lines of insurance, on the hardest documents we had</span></div>
     <div class="stat"><b>$4-12/hr</b><span>production cost, autoscaling</span></div>
   </div>
 
   <h2>The problem</h2>
   <p>Insurance carriers send plan documents as 100+ page PDFs: dense tables, amendments, state riders, and a different layout for every carrier. They contain PHI. Someone had to read each one and type copays, deductibles and coverage details in by hand, about 2 hours per document.</p>
-  <p>Before I joined, Plansight had hired an AI solutions company to automate this. Their plan was a custom model for every carrier and product combination. When I worked out the full cost, it came to about $400 million a year to run. Planfacts took a year with two people - me and an insurance domain expert - and runs at $4-12/hour.</p>
+  <p>Before I joined, Plansight had hired an AI solutions company to automate this. Their plan was a fully fine-tuned LLM for every carrier, product and document type combination - thousands of models, each with its own training compute, hosting and vendor fee. When I worked out the full cost, it came to about $400 million a year to run. Planfacts took a year with two people - me and an insurance domain expert - and ran at $4-12/hour.</p>
 
   <h2>How it works</h2>
   <div class="flow" aria-label="Planfacts pipeline">
@@ -78,7 +78,7 @@
 
   <h2>Getting better every week</h2>
   <p>Reviewer edits weren't reliable enough to train on directly, since the reviewers weren't domain experts. So we tracked where they made edits to find what the system struggled with - multi-class plans, indemnity, voluntary life - and the domain expert hand-checked the hardest documents into a golden set.</p>
-  <p>An eval harness ran the whole API against that golden set and scored every change - new prompt examples, schema changes, LLM swaps across Llama, Qwen, Gemma, DeepSeek, GPT and others - on accuracy, latency and token cost. When a new model came out we pasted in its URL, pressed a button, and about 2 hours later knew whether it should replace anything. Non-technical staff used it to run their own prompt experiments too.</p>
+  <p>An eval harness ran the whole API against that golden set and scored every change - new prompt examples, schema changes, LLM swaps across Llama, Qwen, Gemma, DeepSeek, GPT and others - on accuracy, latency and token cost. Scoring was strict: a correct value in the wrong format counted as a miss, so the 95%+ on that set of hardest-case documents is a floor for what production saw. When a new model came out we pasted in its URL, pressed a button, and about 2 hours later knew whether it should replace anything. Non-technical staff used it to run their own prompt experiments too.</p>
 
   <h2>Prompt injection</h2>
   <p>Every document run was self-contained: no tools, no side effects, and it could only return schema-validated fields to whoever submitted the document, then a human reviewed them. The worst an injected instruction could do was change the submitter's own results. I tested this with adversarial documents.</p>

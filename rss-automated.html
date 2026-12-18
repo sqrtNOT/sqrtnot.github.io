@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RSS-automated - sqrtNOT</title>
-<meta name="description" content="RSS-automated: a Linux desktop feed reader that downloads new videos with yt-dlp, per feed, either automatically or after you review them.">
+<meta name="description" content="RSS-automated: a Linux desktop app for keeping track of RSS feeds and downloads, with YouTube support through yt-dlp.">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="sqrtNOT">
 <meta property="og:title" content="RSS-automated - sqrtNOT">
-<meta property="og:description" content="RSS-automated: a Linux desktop feed reader that downloads new videos with yt-dlp, per feed, either automatically or after you review them.">
+<meta property="og:description" content="RSS-automated: a Linux desktop app for keeping track of RSS feeds and downloads, with YouTube support through yt-dlp.">
 <meta property="og:url" content="https://sqrtnot.github.io/rss-automated.html">
 <meta property="og:image" content="https://sqrtnot.github.io/og-image.png">
 <meta property="og:image:width" content="600">
@@ -38,7 +38,7 @@
   <h1>RSS-automated</h1>
   <p class="meta">Personal project - Linux desktop app</p>
 
-  <p>A feed reader that also downloads. It refreshes your subscriptions on a schedule like any RSS client, and you decide per feed what happens to new items. They can download right away with yt-dlp, wait in a review inbox with Download and Dismiss buttons, or just be read. I follow about a hundred YouTube channels this way.</p>
+  <p>A desktop app for keeping track of RSS feeds and the downloads that come from them. It refreshes your subscriptions on a schedule like any feed reader, and you decide per feed what happens to new items: read them, open them in the browser, queue them for download, or hold them for review. YouTube support sits on top through yt-dlp, so a channel works like any other feed. I follow about a hundred channels and blogs this way.</p>
 
   <p>The first version, from 2023, was an Airflow DAG, a MySQL database and a FastAPI page, parsing feeds out of my mail client. Version 2 is a rewrite: one background service, a GTK 4 window and a command line, all sharing one SQLite file.</p>
 
@@ -59,11 +59,11 @@
   </ul>
 
   <h2>When downloads fail</h2>
-  <p>Over a long queue yt-dlp will hit age gates, members-only videos, rate limits and YouTube changes. Errors are sorted by what can fix them:</p>
+  <p>Over a long queue some downloads fail - videos that need an account, rate limits, and site changes that break yt-dlp until it updates. Errors are sorted by what can fix them:</p>
   <ul>
-    <li><strong>Needs sign-in.</strong> Age-restricted and members-only videos wait in their own state instead of retrying. Once cookies from a signed-in browser are set, they're retried automatically.</li>
-    <li><strong>The site is blocking.</strong> A bot check, a 429 or two 403s in a row pause only that site, for 30 minutes at first and doubling up to 12 hours. Blocked videos keep their place in the queue and don't use up their retries, and other sites keep downloading.</li>
-    <li><strong>Out of date, not just old.</strong> When YouTube changes something, only the newest yt-dlp works, and older ones get the same 403s as a real block. So on a block the app compares the installed yt-dlp with the latest stable and nightly releases. It also runs a self-test that downloads the first few KB of a video, because breakage often lets metadata through and blocks only the media. That's enough to say "update yt-dlp", "switch to nightly", "nothing's released yet" or "this really is a block".</li>
+    <li><strong>Needs your account.</strong> Videos that need you to be signed in wait in their own state instead of retrying, until you add your own browser's cookies in settings.</li>
+    <li><strong>The site says slow down.</strong> A rate limit or repeated errors pause only that site, for 30 minutes at first and doubling up to 12 hours, so the app backs off instead of hammering it. Paused items keep their place in the queue and other sites keep going.</li>
+    <li><strong>Out of date, not just old.</strong> When YouTube changes something, only the newest yt-dlp works, and older ones fail the same way a rate limit does. So when downloads start failing the app compares the installed yt-dlp with the latest stable and nightly releases. It also runs a self-test that downloads the first few KB of a video, because breakage often lets metadata through and blocks only the media. That's enough to say "update yt-dlp", "switch to nightly", "nothing's released yet" or "the site wants you to slow down".</li>
     <li><strong>Everything else</strong> retries after 5 minutes, 30 minutes and 2 hours, then lands in a Failed view with the yt-dlp log and a Retry All button.</li>
   </ul>
 
