@@ -135,6 +135,7 @@ footer { color: var(--muted); font-size: 14px; padding-block: 0 40px; }
   border-radius: 10px;
 }
 .shot figcaption { color: var(--muted); font-size: 14px; margin-top: 8px; }
+.shot.square video { max-width: 480px; }
 
 /* quoted rules on write-up pages */
 blockquote:not(.sample) {
