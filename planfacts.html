@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://sqrtnot.github.io/og/planfacts.jpg">
 <meta property="og:image:width" content="800">
 <meta property="og:image:height" content="600">
-<meta property="og:image:alt" content="Illustration: a stack of insurance PDF pages turned into a checked list of plan fields">
+<meta property="og:image:alt" content="A made-up insurance proposal next to a table of plan fields, filled in by Planfacts and checked by a reviewer while the same fields are still being typed in by hand">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -31,7 +31,7 @@
   <h1>Planfacts</h1>
   <p class="meta">Plansight - Dec 2023 - Mar 2026 - sole engineer</p>
 
-  <p>Planfacts is proprietary, so there's no code or real data here - just what it did and how.</p>
+  <p>Planfacts is proprietary, so there's no code or real data here - just what it did and why it was hard.</p>
 
   <div class="stats">
     <div class="stat"><b>2 hr to 2 min</b><span>human review per document</span></div>
@@ -40,9 +40,58 @@
     <div class="stat"><b>$4-12/hr</b><span>production cost, autoscaling</span></div>
   </div>
 
-  <h2>The problem</h2>
-  <p>Insurance carriers send plan documents as 100+ page PDFs: dense tables, amendments, state riders, and a different layout for every carrier. They contain PHI. Someone had to read each one and type copays, deductibles and coverage details in by hand, about 2 hours per document.</p>
-  <p>Before I joined, Plansight had hired an AI solutions company to automate this. Their plan was a fully fine-tuned LLM for every carrier, product and document type combination - thousands of models, each with its own training compute, hosting and vendor fee. When I worked out the full cost, it came to about $400 million a year to run. Planfacts took a year with two people - me and an insurance domain expert - and ran at $4-12/hour.</p>
+  <h2>What it does</h2>
+  <p>Insurance carriers send plan documents as 100+ page PDFs. Someone used to read each one and type the copays, deductibles and coverage details into a system by hand, about 2 hours per document. Planfacts reads the whole PDF and hands back every field filled in, so a person only has to check it.</p>
+
+  <figure class="race" id="demo">
+    <div class="race-stage">
+      <div class="doc" aria-hidden="true">
+        <div class="doc-bar"><span class="doc-name">Life and AD&amp;D proposal.pdf</span><span class="doc-page">112 pages</span></div>
+        <div class="doc-body"></div>
+      </div>
+      <table class="race-table">
+        <thead><tr><th>Field</th><th>By hand <span class="hand-status"></span></th><th>Planfacts <span class="ai-status"></span></th></tr></thead>
+        <tbody>
+          <tr data-k="carrier"><td class="lab">Carrier</td><td class="hand">...</td><td class="ai">...</td></tr>
+          <tr data-k="product"><td class="lab">Product</td><td class="hand">...</td><td class="ai">...</td></tr>
+          <tr data-k="plan"><td class="lab">Plan</td><td class="hand">...</td><td class="ai">...</td></tr>
+          <tr class="grp"><th colspan="3">Class 1 - salaried</th></tr>
+          <tr data-k="c1life"><td class="lab">Life benefit</td><td class="hand">...</td><td class="ai">...</td></tr>
+          <tr data-k="c1add"><td class="lab">AD&amp;D benefit</td><td class="hand">...</td><td class="ai">...</td></tr>
+          <tr data-k="c1wait"><td class="lab">Waiting period</td><td class="hand">...</td><td class="ai">...</td></tr>
+          <tr class="grp"><th colspan="3">Class 2 - hourly</th></tr>
+          <tr data-k="c2life"><td class="lab">Life benefit</td><td class="hand">...</td><td class="ai">...</td></tr>
+          <tr data-k="c2add"><td class="lab">AD&amp;D benefit</td><td class="hand">...</td><td class="ai">...</td></tr>
+          <tr data-k="c2wait"><td class="lab">Waiting period</td><td class="hand">...</td><td class="ai">...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <figcaption>A made-up document, with time sped up. By hand meant hunting through the whole PDF - the Class 2 benefit on page 2 is overruled by an amendment on page 41. With Planfacts every field arrives filled in, "not stated" included, and a person only checks it and fixes the odd miss. In real life that was about 2 hours by hand versus about 2 minutes of review.</figcaption>
+  </figure>
+
+  <h2>Why it's hard</h2>
+  <p>Every carrier has its own layout, and the same carrier changes it between years. Values live in dense tables, footnotes, amendments and state riders. The documents contain PHI. And reading a number is the easy part - the hard part is knowing what the number belongs to.</p>
+
+  <figure class="levels" aria-label="The levels a single value sits under">
+    <ol>
+      <li style="--i:0"><b>Carrier</b><span>the insurer</span></li>
+      <li style="--i:1"><b>Product</b><span>medical, dental, life, disability...</span></li>
+      <li style="--i:2"><b>Plan</b><span>"PPO 1500"</span></li>
+      <li style="--i:3"><b>Class</b><span>hourly or salaried, say</span></li>
+      <li style="--i:4"><b>Attribute</b><span>in-network deductible</span></li>
+      <li class="value"><b>Value</b><span>$1,500</span></li>
+    </ol>
+    <figcaption>Every value sits under all of these levels. Get one level wrong and a correct number lands on the wrong plan.</figcaption>
+  </figure>
+
+  <ul>
+    <li><strong>One document, many plans.</strong> A single proposal can hold several products, several plans per product and several classes of employee, often side by side in one table.</li>
+    <li><strong>Values change later on.</strong> An amendment near the back can raise one benefit for one class, and the earlier value has to give way.</li>
+    <li><strong>Missing isn't zero.</strong> If a document doesn't say, the answer is "not stated", not a guess. A made-up number is worse than a blank because nobody checks it.</li>
+    <li><strong>Even standard forms aren't standard.</strong> The federal Summary of Benefits and Coverage has a fixed list of rows, and they still show up under hundreds of spellings: curly and straight apostrophes, words split by line wraps ("x- ray"), singulars and plurals.</li>
+  </ul>
+
+  <p>Before I joined, Plansight had hired an AI solutions company to automate this. Their plan was a fully fine-tuned LLM for every carrier, product and document type combination - thousands of models, each with its own training compute, hosting and vendor fee. When I worked out the full cost, it came to about $400 million a year to run.</p>
 
   <h2>How it works</h2>
   <div class="flow" aria-label="Planfacts pipeline">
@@ -52,11 +101,11 @@
     <div class="arrow">&darr;</div>
     <div class="split">
       <div class="box">Regex rules<small>domain knowledge</small></div>
-      <div class="box">Custom models<small>NER, spans, tables</small></div>
+      <div class="box">Custom models<small>trained in-house</small></div>
       <div class="box">LLMs<small>function calling</small></div>
     </div>
     <div class="arrow">&darr;</div>
-    <div class="box">Validated JSON<small>one schema, normalized names, every value highlighted in the source PDF</small></div>
+    <div class="box">Validated JSON<small>one schema, normalized names</small></div>
     <div class="arrow">&darr;</div>
     <div class="box">Human review<small>confirm or override each pre-filled field</small></div>
     <div class="loop">Reviewer edits show where it struggles. The domain expert turns the hardest cases into a golden set, and the eval harness scores every change against it.</div>
@@ -65,7 +114,7 @@
   <ul>
     <li><strong>Classify first.</strong> Custom classifiers handle hundreds of documents per second and send each one to a workflow optimized for that document type.</li>
     <li><strong>Right tool per field.</strong> Each field uses whatever extracts it best - multi-step regex rules, custom models I trained, or an LLM. Output is validated with Pydantic.</li>
-    <li><strong>Show the source.</strong> Every value is highlighted in the original PDF so a reviewer can check it in context. If a value isn't in the document, it returns null instead of guessing.</li>
+    <li><strong>Never guess.</strong> If a value isn't in the document, it comes back as "not stated" instead of a plausible-looking number.</li>
     <li><strong>Review, not data entry.</strong> Staff got every field pre-filled and just confirmed or fixed it. Human labels always won.</li>
   </ul>
 
@@ -82,5 +131,6 @@
 </main>
 <footer>sqrtNOT - <a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a></footer>
 </div>
+<script src="planfacts-demo.js" defer></script>
 </body>
 </html>

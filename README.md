@@ -8,7 +8,7 @@ Preview locally: `python3 -m http.server 8123` in this folder, then open http://
 
 ## Tile pictures
 
-Each tile on `index.html` shows `thumbs/<page>.webp` at 4:3 (800x600). To use a GIF instead, drop it in `thumbs/` and change that tile's `src`. The graded-reader tile is the real level 1 story from its page and the Planfacts tile is a drawing (no real data can be shown); their sources are in `thumbs/src/`.
+Each tile on `index.html` shows `thumbs/<page>.webp` at 4:3 (800x600). To use a GIF instead, drop it in `thumbs/` and change that tile's `src`. The graded-reader tile is the real level 1 story from its page (source in `thumbs/src/`). The Planfacts tile and link preview are a frame of the made-up race on its page.
 
 ## Link previews
 
