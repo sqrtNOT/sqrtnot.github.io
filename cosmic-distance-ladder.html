@@ -43,19 +43,22 @@
 
   <h2>The rungs</h2>
   <ul>
-    <li><strong>Earth's radius.</strong> Drag a marker to where a stick's noon shadow ends at Alexandria, as Eratosthenes did around 240 BC.</li>
+    <li><strong>Earth's radius.</strong> Drag a marker to where a stick's noon shadow ends at Alexandria, as Eratosthenes did around 240 BC. The globe beside it is lit for that noon: Egypt on the sunlit edge, the well at Syene and the stick at Alexandria in their real places.</li>
     <li><strong>The Moon.</strong> Two observers an Earth radius apart photograph the Moon against the Pleiades at the same moment. Find its shift between the blinking exposures.</li>
-    <li><strong>The Astronomical Unit.</strong> Find the centre of Mars in two exposures from two continents at its 1672 opposition. The wobbling disc is why astronomers then had errors of about 10%.</li>
+    <li><strong>The Astronomical Unit.</strong> Find the centre of Mars in two exposures from two continents at its 1672 opposition. The wobbling disc is why astronomers then had errors of about 10%. Or switch to radar ranging and cut the Earth's radius out of everything above.</li>
     <li><strong>Nearby stars.</strong> Measure 61 Cygni's shift in photos taken six months apart, against real Gaia field stars, as Bessel did in 1838.</li>
-    <li><strong>Andromeda.</strong> Fold 55 nights of a Cepheid's brightness until the right period turns them into one clean curve, then use Leavitt's law, as Hubble did in 1925.</li>
+    <li><strong>Andromeda.</strong> Fold 55 nights of a Cepheid's brightness until the right period turns them into one clean curve, then use Leavitt's law, as Hubble did in 1925. Or anchor Leavitt's law on the water maser in NGC 4258, a purely geometric distance.</li>
     <li><strong>Distant galaxies.</strong> Fit a template to a type Ia supernova's light curve: how bright it peaks and how fast it fades give its distance.</li>
     <li><strong>The observable universe.</strong> Fit a line through 42 supernovae placed at the distances your ladder gives them. The slope is the Hubble constant, which you then compare with the cosmic microwave background.</li>
   </ul>
 
   <h2>Your errors carry up</h2>
   <p>Each rung is calibrated by the ones below it, using your own results, not the textbook values. The Moon's distance is measured in Earth radii, so your shadow reading carries into it; your parallax sets the zero point for the Cepheids, and your Cepheids calibrate the supernovae. A strip along the bottom shows your error against the modern value at every rung, so you can watch a small mistake at the bottom grow on the way up.</p>
+  <h2>Where your error bars come from</h2>
+  <p>Your error bar at each rung is built from what you actually did. For the direct readings - the shadow, the Moon, Mars and 61 Cygni - you can record several readings, and the error comes from their scatter. With a single reading it comes from the instrument's limit: the blur of the Sun's half-degree disc on the shadow edge, or the seeing that makes Mars jump between exposures. For the fits it comes from the fit itself: how cleanly your period folds the Cepheid, the χ² of your supernova template, and how far the 42 supernovae scatter about your Hubble line. Then it is combined with everything you inherit from below.</p>
+  <p>The last rung breaks your error on the Hubble constant down by rung, so you can see which measurement is costing you most. It also shows how few rungs it needs: the Moon isn't in the chain at all.</p>
   <p>The last rung is the exception. The microwave background doesn't depend on anything below it, which is why its disagreement with the ladder - the Hubble tension - matters.</p>
-  <p>Each rung also lists its assumptions and has "what if" switches: turn dust extinction on or off, use Hubble's 1925 Cepheid calibration, or account for Syene being 0.36 degrees off the Tropic. There's also a short quiz.</p>
+  <p>Each rung also lists its assumptions and has "what if" switches: turn dust extinction on or off, use Hubble's 1925 Cepheid calibration, or account for Syene being 0.36 degrees off the Tropic. There's also a short quiz, and a link button that saves every reading you took in the address, so you can share your ladder exactly as you measured it.</p>
 
   <h2>Real data</h2>
   <ul>
@@ -67,7 +70,7 @@
   <p>Large-scale structure beyond about 300 megaparsecs, the supernova's host galaxy and the Solar System's orientation in the map are illustrative, and the page says so.</p>
 
   <h2>Stack</h2>
-  <p class="stack">JavaScript and Canvas 2D in one HTML file, Python for the data build, HYG, 2MRS, Gaia DR3, JPL Horizons</p>
+  <p class="stack">JavaScript and Canvas 2D with no build step, Python for the data build, a Node self-check of the measurement maths on every push, HYG, 2MRS, Gaia DR3, JPL Horizons</p>
 </main>
 <footer>sqrtNOT - <a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a></footer>
 </div>
