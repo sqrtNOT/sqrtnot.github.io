@@ -231,7 +231,7 @@ mark { background: color-mix(in srgb, var(--accent) 25%, transparent); color: in
 .doc-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .doc-page { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .doc-body {
-  position: relative; height: 360px; padding: 12px 14px; overflow: hidden; transition: opacity .15s ease;
+  position: relative; height: 470px; padding: 12px 14px; overflow: hidden; transition: opacity .15s ease;
   font: 8.5px/1.4 Georgia, "Times New Roman", serif; text-align: justify; hyphens: auto;
 }
 .doc-body.flip { opacity: 0; }
@@ -252,7 +252,8 @@ mark { background: color-mix(in srgb, var(--accent) 25%, transparent); color: in
 .race-table { width: 100%; border-collapse: collapse; font-size: 14px; table-layout: fixed; }
 .race-table th, .race-table td { padding: 5px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
 .race-table thead th { font-weight: 650; border-bottom: 2px solid var(--line); vertical-align: bottom; }
-.race-table thead th:first-child { width: 28%; }
+.race-table thead th:first-child { width: 21%; }
+.race-table thead th:nth-child(2) { width: 29%; }
 .race-table thead span { display: block; min-height: 1.4em; font-size: 12.5px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }
 .race-table thead span.busy { color: var(--accent); }
 .race-table thead span.busy::after { content: ""; animation: pf-dots 1s steps(4) infinite; }
@@ -265,18 +266,25 @@ mark { background: color-mix(in srgb, var(--accent) 25%, transparent); color: in
 .race-table .hand.typing::after { content: ""; display: inline-block; width: 1.5px; height: 1.05em; margin-left: 1px; vertical-align: -2px; background: var(--fg); animation: pf-caret .9s steps(1) infinite; }
 .race-table .hand.selected { color: #fff; background: #3b74d6; }
 .race-table .ai.in { color: var(--fg); font-weight: 600; animation: pf-flash 1s ease; }
-.race-table .ai.null { color: var(--muted); font-style: italic; font-weight: 400; }
+.race-table .ai.null .v { color: var(--muted); font-style: italic; font-weight: 400; }
 .race-table .ai.editing { outline: 2px solid var(--accent); outline-offset: -2px; }
 .race-table .ai.edited { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 .race-table .ai s { color: var(--muted); font-weight: 400; }
-.race-table .ai.ok::after { content: " \2713"; color: #2f8a3b; font-weight: 700; }
+.race-table .ai.ok .v::after { content: " \2713"; color: #2f8a3b; font-weight: 700; }
+.race-table .ai .src {
+  display: block; margin-top: 1px; font-size: 11.5px; font-weight: 400; font-style: normal; color: var(--muted);
+  line-height: 1.35;
+}
+.race-table .ai .src b { font-weight: 650; color: var(--fg); margin-right: 2px; }
+.race-table .ai .src mark { background: color-mix(in srgb, #3b74d6 18%, transparent); color: var(--fg); border-radius: 3px; padding: 0 2px; box-shadow: inset 0 -1.5px 0 #3b74d6; }
 .race figcaption { color: var(--muted); font-size: 14px; margin-top: 12px; }
 @keyframes pf-flash { from { background: color-mix(in srgb, var(--accent) 18%, transparent); } to { background: transparent; } }
 @keyframes pf-caret { 50% { opacity: 0; } }
 @keyframes pf-dots { 0% { content: ""; } 25% { content: "."; } 50% { content: ".."; } 75% { content: "..."; } }
 @media (prefers-color-scheme: dark) {
   .doc { filter: brightness(.9); }
-  .race-table thead span.done, .race-table .ai.ok::after { color: #6cc47a; }
+  .race-table thead span.done, .race-table .ai.ok .v::after { color: #6cc47a; }
+  .race-table .ai .src mark { box-shadow: inset 0 -1.5px 0 #7aa7f0; }
 }
 @media (max-width: 700px) {
   .race-stage { grid-template-columns: 1fr; }

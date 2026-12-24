@@ -64,16 +64,25 @@
   // Field rows, top to bottom. `ai` is what Planfacts returns when it differs from
   // the right answer; `fix` marks the one the reviewer corrects.
   const ROWS = {
-    carrier: { value: 'Acme Life' },
-    product: { value: 'Basic Life + AD&D' },
-    plan: { value: 'Basic Life' },
-    c1life: { value: '2x earnings, max $300,000' },
-    c1add: { value: 'same as Life' },
-    c1wait: { value: '1st of month after 30 days', ai: '30 days', fix: true },
-    c2life: { value: '$50,000' },
-    c2add: { value: 'same as Life' },
-    c2wait: { value: 'not stated' },
+    carrier: { value: 'Acme Life', src: [1, '', 'Acme Life', ' Insurance Company'] },
+    product: { value: 'Basic Life + AD&D', src: [1, '', 'Basic Life and Accidental Death & Dismemberment', ''] },
+    plan: { value: 'Basic Life', src: [2, 'SCHEDULE OF BENEFITS - ', 'BASIC LIFE', ''] },
+    c1life: { value: '2x earnings, max $300,000', src: [2, '', '2x annual earnings to a max of $300,000', ''] },
+    c1add: { value: 'same as Life', src: [2, '', 'Equal to Life', ''] },
+    c1wait: { value: '1st of month after 30 days', ai: '30 days', fix: true,
+      src: [14, '1st of month after ', '30 days', ''], fixSrc: [14, '', '1st of month after 30 days', ''] },
+    c2life: { value: '$50,000', src: [41, 'increased from $25,000 to ', '$50,000', ''] },
+    c2add: { value: 'same as Life', src: [2, '', 'Equal to Life', ''] },
+    c2wait: { value: 'not stated', src: [14, '', 'To be confirmed', ' by the policyholder'] },
   };
+  const esc = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  // A Planfacts field: the value, then the page and the text it was taken from.
+  function aiHTML(k, fixed) {
+    const r = ROWS[k];
+    const [pg, pre, hit, post] = fixed && r.fixSrc ? r.fixSrc : r.src;
+    const v = fixed && r.fix ? `<s>${esc(r.ai)}</s> ${esc(r.value)}` : esc(r.ai || r.value);
+    return `<span class="v">${v}</span><span class="src"><b>p. ${pg}</b> ${esc(pre)}<mark>${esc(hit)}</mark>${esc(post)}</span>`;
+  }
   const ORDER = Object.keys(ROWS);
 
   // --- a clock that only runs while the figure is on screen --------------------
@@ -168,7 +177,7 @@
     let n = 0;
     for (const k of ORDER) {
       const c = cell(k, 'ai');
-      c.textContent = ROWS[k].ai || ROWS[k].value;
+      c.innerHTML = aiHTML(k, false);
       c.classList.add('in');
       if (k === 'c2wait') c.classList.add('null');
       aiHead.textContent = `filled ${++n}/${ORDER.length}`;
@@ -182,7 +191,7 @@
       if (ROWS[k].fix) {
         c.classList.add('editing');
         await sleep(200, id);
-        c.innerHTML = `<s>${ROWS[k].ai}</s> ${ROWS[k].value}`;
+        c.innerHTML = aiHTML(k, true);
         c.classList.replace('editing', 'edited');
         await sleep(300, id);
       }

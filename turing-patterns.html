@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://sqrtnot.github.io/og/turing-patterns.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A field of evenly spaced Schnakenberg spots fading into a 3D cat with glowing spots on its body and rings on its legs and tail">
+<meta property="og:image:alt" content="A field of evenly spaced Schnakenberg spots fading into a chunky 3D cartoon cat with glowing spots on its body and rings along its tail">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -49,15 +49,15 @@
   <h2>Why spotted animals have ringed tails</h2>
   <figure class="shot square">
     <video width="720" height="720" autoplay muted loop playsinline poster="turing-cat-poster.webp"
-      aria-label="A cat shape seen from behind and slowly turning, coloured by chemical concentration in black, purple, orange and pale yellow. Glowing blobs on its body drift, merge and split, while its legs and tail keep the same bands of colour throughout.">
+      aria-label="A chunky cartoon cat seen from the side, coloured by chemical concentration in black, purple, orange and pale yellow. Glowing blobs and rings on its body drift, merge and split, while its long curled tail keeps the same bands of colour throughout.">
       <source src="turing-cat.webm" type="video/webm; codecs=av01.0.04M.08">
       <source src="turing-cat.mp4" type="video/mp4">
     </video>
-    <figcaption>One chemistry inside a cat. The blobs on the body keep moving, but the legs and tail are too thin for anything but bands.</figcaption>
+    <figcaption>One chemistry inside a cat. The blobs on the body keep moving, but the tail is too thin for anything but bands.</figcaption>
   </figure>
-  <p>The 3D mode runs the same chemistry inside a cube, sphere, torus, a cat, or any .obj or .stl you upload. With one set of Gierer-Meinhardt parameters the cat's body gets spots and the thin end of its tail gets rings. That is J. D. Murray's explanation of leopard and cheetah tails: a spot needs room to fit around the tail, and once the tail is too thin, only rings along it can grow.</p>
+  <p>The 3D mode runs the same chemistry inside a cube, sphere, torus, a cat, or any .obj or .stl you upload. With one set of Gierer-Meinhardt parameters the cat's body gets spots and its long thin tail gets rings. That is J. D. Murray's explanation of leopard and cheetah tails: a spot needs room to fit around the tail, and once the tail is too thin, only rings along it can grow.</p>
   <p>The maths makes it precise. Around a circular tail of radius r, the first pattern that varies around the circumference needs a wavenumber of 1.84 / r, so once r drops below 1.84 / k<sub>+</sub> (k<sub>+</sub> being the top of the band that grows) only rings are possible. A unit test checks the cat's tail and body against that.</p>
-  <p>The cat itself came from a text prompt run on my own GPU with FLUX.1-schnell and TripoSR. Meshes are voxelised in the browser by casting rays along all three axes and voting, so holes and overlapping parts don't break it, then turned into a distance field that the renderer ray-marches. Nothing you upload leaves the browser.</p>
+  <p>The cat itself came from a text prompt run on my own GPU: an anime SDXL model drew it, BiRefNet cut it out and Hunyuan3D 2.1 turned the picture into a 3D shape. Meshes are voxelised in the browser by casting rays along all three axes and voting, so holes and overlapping parts don't break it, then turned into a distance field that the renderer ray-marches. Nothing you upload leaves the browser.</p>
 
   <h2>Making sure it's right</h2>
   <ul>
@@ -69,7 +69,7 @@
   <p>The numerics are there to break, too: switch between 5- and 9-point stencils and boundary conditions, or push the time step past the explicit Euler stability limit and watch it blow up. Every setting is mirrored into the URL, so any state can be shared as a link.</p>
 
   <h2>Stack</h2>
-  <p class="stack">TypeScript, Svelte 5, raw WebGL2, KaTeX, Vite, Vitest, Python for the mesh generator (FLUX.1-schnell, TripoSR)</p>
+  <p class="stack">TypeScript, Svelte 5, raw WebGL2, KaTeX, Vite, Vitest, Python for the mesh generator (SDXL, BiRefNet, Hunyuan3D 2.1)</p>
 </main>
 <footer>sqrtNOT - <a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a></footer>
 </div>
