@@ -16,7 +16,7 @@ Each tile on `index.html` shows `thumbs/<page>.webp` at 4:3 (800x600). To use a 
 
 ## Satellites at true scale
 
-The app itself is served from `satellites-at-true-scale/`, a copy of the project repo, [Space-Junk-Scale](https://github.com/sqrtNOT/Space-Junk-Scale). Change it there first, then copy the files here.
+The app is served from its own repo, [Space-Junk-Scale](https://github.com/sqrtNOT/Space-Junk-Scale). `satellites-at-true-scale/` only redirects its first address there.
 
 ## Custom domain later
 
