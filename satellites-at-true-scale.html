@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satellites at true scale - sqrtNOT</title>
+<meta name="description" content="Every tracked satellite, rocket stage and piece of debris around Earth, with each pixel shaded only by the area they really cover, next to the usual one-dot-per-object map.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="sqrtNOT">
+<meta property="og:title" content="Satellites at true scale - sqrtNOT">
+<meta property="og:description" content="Every tracked satellite, rocket stage and piece of debris around Earth, with each pixel shaded only by the area they really cover, next to the usual one-dot-per-object map.">
+<meta property="og:url" content="https://sqrtnot.github.io/satellites-at-true-scale.html">
+<meta property="og:image" content="https://sqrtnot.github.io/og/satellites-at-true-scale.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Earth split down the middle. On the left, one dot per object makes a dense orange shell of space junk. On the right, the same objects shaded by true area, and the space around Earth is black.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header class="site">
+  <a class="name" href="./">sqrtNOT</a>
+  <nav><a href="./">&larr; All projects</a></nav>
+</header>
+
+<main>
+  <h1>Satellites at true scale</h1>
+  <p class="meta">Personal project - interactive explainer in the browser</p>
+
+  <p>Space junk maps usually draw every object as at least one pixel. With the whole Earth in view a pixel is about 40 km across, so a screw and a space station both look like a floating city. This one shades each pixel by the area the objects in it really cover, down to a ten-millionth of a pixel and below. At true brightness, the sky around Earth is black.</p>
+
+  <p><strong><a href="https://sqrtnot.github.io/satellites-at-true-scale/">Try it in your browser</a></strong> - <a href="https://github.com/sqrtNOT/sqrtnot.github.io/tree/main/satellites-at-true-scale">source on GitHub</a></p>
+
+  <figure class="shot">
+    <a href="satellites-at-true-scale.webp"><img src="satellites-at-true-scale.webp" width="1440" height="900" loading="lazy"
+      alt="Earth split down the middle. On the left, one dot per object makes a dense orange shell of space junk. On the right, the same objects shaded by true area, and the space around Earth is black."></a>
+    <figcaption>The same objects both ways. In this view, the one-pixel dots overstate the area of small objects about 40 million times. Click for full size.</figcaption>
+  </figure>
+
+  <h2>What you can do</h2>
+  <ul>
+    <li><strong>Compare.</strong> Drag the divider between the usual map and true area.</li>
+    <li><strong>Boost the light.</strong> Brightness multiplies everything evenly, so you can see where the material is without changing the relative density.</li>
+    <li><strong>Zoom all the way in.</strong> Go from geostationary orbit down to a single spacecraft, where the same calculation draws it at its real size.</li>
+  </ul>
+
+  <h2>How much sky it would cover</h2>
+  <p>Put everything in orbit above you at once, each object at its own height, and it would cover 0.000046% of the sky. That's about as much as one airliner passing 10 km overhead, and around a twentieth of the full Moon. In reality only about 1 in 10 tracked objects is above your horizon at any moment.</p>
+  <figure class="shot">
+    <a href="satellites-at-true-scale-sky.webp"><img src="satellites-at-true-scale-sky.webp" width="1072" height="1350" loading="lazy"
+      alt="A disc standing for the whole sky, with everything in orbit at 0.000046 percent, the full Moon at 0.001 percent and all airliners at 0.54 percent. A panel 65 times closer shows the Moon, one airliner, and all satellites, rocket stages and debris."></a>
+    <figcaption>The whole sky as 100%, with everything drawn as large as it would look. The number of airliners in the air is an estimate. Click for full size.</figcaption>
+  </figure>
+  <p>The Moon looks too small there, but it's right. It's only half a degree wide, about half the width of your little finger at arm's length, and it would take roughly 98,000 of them to fill the sky.</p>
+  <p>Area isn't danger, though. Objects in low orbit cross paths at around 10 km/s, and a 1 cm fragment can disable a satellite. The page says so too.</p>
+
+  <h2>How a pixel gets its brightness</h2>
+  <p>Each object is a few rectangles whose total area is its average cross-section. The shader works out the exact overlap between each rectangle and each pixel and adds it to a floating-point buffer, so nothing is rounded up and the total light stays the same as an object slides from one pixel to the next. Above about 8 pixels it switches to a drawn spacecraft, rocket stage or fragment with the same area.</p>
+
+  <h2>Checking the orbits</h2>
+  <p>The page moves 35,433 objects using Kepler's laws plus the slow drift from Earth's equatorial bulge. I noticed bands in the picture and wanted to know whether they were real, so the orbits are checked against SGP4, the standard satellite model. The bands are real: they're the heights where constellations like Starlink fly. The check did turn up a separate bug, one drift term counted twice, which put satellites about 250 km out along their orbits. With it fixed, the median error is about 11 km, and a test now fails if it comes back.</p>
+
+  <h2>Real data</h2>
+  <ul>
+    <li><strong>Orbits:</strong> published elements from CelesTrak for about 20,900 objects. For the other 14,500 the height, shape and tilt are real but the place along the orbit is random, and a button hides them.</li>
+    <li><strong>Sizes:</strong> catalogued dimensions for 23,000 objects from Jonathan McDowell's General Catalog of Artificial Space Objects. About 9,000 pieces of debris are sized from radar with NASA's Size Estimation Model, and the rest get the median for their type.</li>
+    <li><strong>Debris too small to track</strong> isn't drawn. ESA's estimates put it at about 0.25% of the total area.</li>
+  </ul>
+  <p>The total area should be right to within a factor of two, against dots that are out by tens of millions.</p>
+
+  <h2>Stack</h2>
+  <p class="stack">JavaScript and WebGL 2 with no build step, Python for the data build, a Node check of the orbit code against SGP4, CelesTrak, GCAT, Natural Earth</p>
+</main>
+<footer>sqrtNOT - <a href="mailto:squarerootnot@protonmail.com">squarerootnot@protonmail.com</a></footer>
+</div>
+</body>
+</html>
