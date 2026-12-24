@@ -16,7 +16,7 @@
 <meta property="og:image" content="https://sqrtnot.github.io/og/turing-patterns.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A field of evenly spaced Schnakenberg spots fading into a chunky 3D cartoon cat with glowing spots on its body and rings along its tail">
+<meta property="og:image:alt" content="A glass cat on a lava lamp base, with glowing orange blobs in its body and rings along its tail, fading into a field of evenly spaced Schnakenberg spots in the same warm colours">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -49,11 +49,11 @@
   <h2>Why spotted animals have ringed tails</h2>
   <figure class="shot square">
     <video width="720" height="720" autoplay muted loop playsinline poster="turing-cat-poster.webp"
-      aria-label="A chunky cartoon cat seen from the side, coloured by chemical concentration in black, purple, orange and pale yellow. Glowing blobs and rings on its body drift, merge and split, while its long curled tail keeps the same bands of colour throughout.">
+      aria-label="A glass cat standing on a lava lamp base, filled with glowing liquid coloured by chemical concentration in dark purple, orange and pink. The liquid starts evenly mixed, then gathers into blobs that drift, merge and split inside the body, while the thin curled tail settles into rings spaced along its length.">
       <source src="turing-cat.webm" type="video/webm; codecs=av01.0.04M.08">
       <source src="turing-cat.mp4" type="video/mp4">
     </video>
-    <figcaption>One chemistry inside a cat. The blobs on the body keep moving, but the tail is too thin for anything but bands.</figcaption>
+    <figcaption>Gierer-Meinhardt inside a glass cat, drawn like a lava lamp. It starts evenly mixed and separates on its own: blobs in the wide body, rings on the thin tail.</figcaption>
   </figure>
   <p>The 3D mode runs the same chemistry inside a cube, sphere, torus, a cat, or any .obj or .stl you upload. With one set of Gierer-Meinhardt parameters the cat's body gets spots and its long thin tail gets rings. That is J. D. Murray's explanation of leopard and cheetah tails: a spot needs room to fit around the tail, and once the tail is too thin, only rings along it can grow.</p>
   <p>The maths makes it precise. Around a circular tail of radius r, the first pattern that varies around the circumference needs a wavenumber of 1.84 / r, so once r drops below 1.84 / k<sub>+</sub> (k<sub>+</sub> being the top of the band that grows) only rings are possible. A unit test checks the cat's tail and body against that.</p>
