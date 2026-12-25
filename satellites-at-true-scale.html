@@ -35,10 +35,13 @@
 
   <p><strong><a href="https://sqrtnot.github.io/Space-Junk-Scale/">Try it in your browser</a></strong> - <a href="https://github.com/sqrtNOT/Space-Junk-Scale">source on GitHub</a></p>
 
-  <figure class="shot">
-    <a href="satellites-at-true-scale.webp"><img src="satellites-at-true-scale.webp" width="1440" height="900" loading="lazy"
-      alt="Earth split down the middle. On the left, one dot per object makes a dense orange shell of space junk. On the right, the same objects shaded by true area, and the space around Earth is black."></a>
-    <figcaption>The same objects both ways. In this view, the one-pixel dots overstate the area of small objects about 50 million times. The number changes with screen size and zoom, because it depends on how big a pixel is. Click for full size.</figcaption>
+  <figure class="shot square">
+    <video width="720" height="720" autoplay muted loop playsinline poster="satellites-at-true-scale-poster.webp"
+      aria-label="Earth split down the middle, with satellites moving around it. The left half, labelled Faked, gives every object a dot and shows a dense orange shell. The right half, labelled Accurate, draws everything at its real size and looks empty. The divider sweeps across to show each version in full, then the camera dives to the Space Station, which looks the same on both sides, and pulls back out.">
+      <source src="satellites-at-true-scale.webm" type="video/webm; codecs=av01.0.04M.08">
+      <source src="satellites-at-true-scale.mp4" type="video/mp4">
+    </video>
+    <figcaption>The same 35,433 objects both ways, sped up. Close enough to see the Space Station, the two sides agree.</figcaption>
   </figure>
 
   <h2>What you can do</h2>
@@ -48,6 +51,12 @@
     <li><strong>Zoom all the way in.</strong> Go from geostationary orbit down to a single spacecraft, drawn as a 3D model at its real size.</li>
     <li><strong>Find anything.</strong> Search all 35,000 objects by name or catalogue number, and share a link to one, like <a href="https://sqrtnot.github.io/Space-Junk-Scale/#20580">Hubble</a>.</li>
   </ul>
+
+  <figure class="shot">
+    <a href="satellites-at-true-scale.webp"><img src="satellites-at-true-scale.webp" width="1440" height="900" loading="lazy"
+      alt="Earth split down the middle. On the left, one dot per object makes a dense orange shell of space junk. On the right, the same objects shaded by true area, and the space around Earth is black."></a>
+    <figcaption>The same objects both ways. In this view, the one-pixel dots overstate the area of small objects about 50 million times. The number changes with screen size and zoom, because it depends on how big a pixel is. Click for full size.</figcaption>
+  </figure>
 
   <h2>How much sky it would cover</h2>
   <p>Put everything in orbit above you at once, each object at its own height, and it would cover 0.000046% of the sky. That's about as much as one airliner passing 10 km overhead, and around a twentieth of the full Moon. In reality only about 1 in 10 tracked objects is above your horizon at any moment.</p>
