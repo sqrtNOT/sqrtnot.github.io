@@ -236,6 +236,6 @@
     planfacts(1);
     return;
   }
-  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.35 }).observe(root);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { rootMargin: '0px 0px -35% 0px' }).observe(root);
   loop();
 })();
