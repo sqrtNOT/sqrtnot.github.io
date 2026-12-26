@@ -69,11 +69,11 @@
   <p>Area isn't danger, though. Objects in low orbit cross paths at around 10 km/s, and a 1 cm fragment can disable a satellite. The page says so too.</p>
 
   <h2>How a pixel gets its brightness</h2>
-  <p>Each object is a few rectangles whose total area is its average cross-section. The shader works out the exact overlap between each rectangle and each pixel and adds it to a floating-point buffer, so nothing is rounded up and the total light stays the same as an object slides from one pixel to the next. Above about 8 pixels it switches to a 3D model, scaled so the area it covers, averaged over every angle, matches the catalogue. I generated most of the models from text prompts with a model running on my own GPU, and built the ISS and Tiangong from their real dimensions. The debris starts as intact parts, such as a solar wing or a dish, which a script then tears and bends.</p>
+  <p>Each object is a few rectangles whose total area is its average cross-section. The shader works out the exact overlap between each rectangle and each pixel and adds it to a floating-point buffer, so nothing is rounded up and the total light stays the same as an object slides from one pixel to the next. Above about 8 pixels it switches to a 3D model, scaled so the area it covers, averaged over every angle, matches the catalogue. I built 25 of the 27 models by script from published dimensions and photos of the real spacecraft. A text-to-3D model running on my own GPU made two of the debris pieces. The debris starts as intact parts, such as a solar wing or a dish, which a script then tears and bends.</p>
   <figure class="shot">
     <a href="satellites-at-true-scale-models.webp"><img src="satellites-at-true-scale-models.webp" width="1612" height="756" loading="lazy"
-      alt="Eight 3D models above the edge of a dark Earth: the Space Station, Hubble, a communications satellite in gold foil, a Starlink, a snapped solar wing, a torn body corner with electronics hanging out, a torn dish antenna and a loose thruster."></a>
-    <figcaption>Eight of the 16 models, not to the same scale. Only the ISS, Tiangong and Hubble are models of one particular spacecraft; the rest stand in for the closest type. Click for full size.</figcaption>
+      alt="Eight 3D models above the edge of a dark Earth: the Space Station, Hubble in crinkled silver foil, a Starlink with its tall solar array, a television satellite, an orange hydrogen rocket stage, a folded and torn solar wing, a torn body corner with electronics hanging out and a torn dish antenna."></a>
+    <figcaption>Eight of the 27 models, not to the same scale. The best-known spacecraft, such as the ISS, Hubble and Starlink, have their own; everything else gets the closest type. Click for full size.</figcaption>
   </figure>
 
   <h2>Checking the orbits</h2>
